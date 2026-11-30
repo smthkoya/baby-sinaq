@@ -1,0 +1,741 @@
+1. Which TLP 2.0 label allows information to be shared publicly, without limit?
+    • TLP:GREEN
+    • TLP:RED
+    • TLP:AMBER
+    • None of the above are correct
+    √ TLP:CLEAR
+
+2. What does TLP:AMBER+STRICT allow the recipient to do?
+    • Share publicly after 30 days
+    • Share with peers in their community, not publicly
+    √ Share only within their own organisation, on a need-to-know basis
+    • None of the above are correct
+    • Share with their organisation and its clients
+
+3. Why should an incident-response team use out-of-band communication channels?
+    • They encrypt traffic faster
+    • They are cheaper than corporate email
+    • Regulators require telephone calls
+    √ An attacker with access may monitor the team’s email or chat
+    • None of the above are correct
+
+4. In incident response, what is meant by a “single source of truth”?
+    • The CEO’s official statement
+    • The SIEM’s alert list
+    • The regulator’s report form
+    • None of the above are correct
+    √ One shared record of findings, indicators and actions used by all responders
+
+5. When writing an incident product for executives, what should come first?
+    • None of the above are correct
+    • Malware disassembly details
+    • The full list of indicators of compromise
+    √ An executive summary focused on business decisions
+    • Raw log extracts
+
+6. Which is one of the four rules of engagement for sharing intelligence with external technical customers?
+    • Share only in vendor-specific formats
+    • Always share publicly to warn everyone
+    √ Get permission before sharing outside the organisation
+    • Never ask for feedback
+    • None of the above are correct
+
+7. What is “translatable intelligence”?
+    • Intelligence marked TLP:BLACK
+    • Intelligence translated into another language
+    √ Information useful to both the sharing and the receiving organisation, such as indicators
+    • Executive-only business analysis
+    • None of the above are correct
+
+8. Under the CBAR Rule on Information Security Management in Banks, high-category incidents must be reported to the Central Bank within:
+    • None of the above are correct
+    √ 5 working days
+    • 24 hours
+    • 72 hours
+    • 30 days
+
+9. In Azerbaijan’s CII Security Rules (2023), which body performs the functions of the competent authority (jointly with SSSCIS for state bodies)?
+    • None of the above are correct
+    • Ministry of Justice
+    √ State Security Service
+    • Central Bank of Azerbaijan
+    • Ministry of Digital Development and Transport
+
+10. Azerbaijan’s CII Security Rules require event logs of CII objects to be kept for at least:
+    • None of the above are correct
+    • Six months
+    • 90 days
+    √ One year
+    • Five years
+
+11. What does Art. 5.8 of Azerbaijan’s Law “On Personal Data” require from owners and operators?
+    • Delete all data after one year
+    • Notify all data subjects within 72 hours of any breach
+    √ Take technical and organisational measures against accidental or unauthorised destruction, loss, interference and alteration
+    • Encrypt all data with a national algorithm
+    • None of the above are correct
+
+12. Which articles of the Criminal Code of Azerbaijan form the core of the cybercrime chapter?
+    • Articles 375–377
+    • Articles 20-1–20-4
+    • Articles 156–158
+    √ Articles 271–273
+    • None of the above are correct
+
+13. Under GDPR Art. 33, the controller should notify the supervisory authority, where feasible, within:
+    √ 72 hours of becoming aware of the breach
+    • 24 hours of the attack starting
+    • 60 days of discovery
+    • 5 working days
+    • None of the above are correct
+
+14. Under NIS2 Art. 23, what is due within 24 hours of becoming aware of a significant incident?
+    • A public press release
+    √ An early warning
+    • A customer notification
+    • A final report
+    • None of the above are correct
+
+15. What is the main lesson of the Uber 2016 breach case?
+    • Cloud storage cannot be secured
+    • None of the above are correct
+    • Bug bounty programmes should be closed
+    • Ransom payments are always illegal
+    √ Concealing a breach can lead to criminal liability
+
+16. Norsk Hydro’s 2019 ransomware response is studied mainly because of its:
+    • Refusal to talk to the media
+    • Use of a separate look-alike domain
+    • None of the above are correct
+    √ Transparent communication, with daily press conferences and webcasts
+    • Quick payment of the ransom
+
+17. What is a holding statement?
+    • None of the above are correct
+    • A legal hold on deleting evidence
+    √ A short pre-approved first public statement used while facts are being confirmed
+    • A final incident report to the regulator
+    • A statement naming the attacker
+
+18. Which communication mistake happened during Equifax’s 2017 breach notification?
+    √ Its social media account linked people to a look-alike fake site
+    • It published TLP:RED indicators
+    • None of the above are correct
+    • It refused to set up a website
+    • It notified customers before the regulator
+
+19. Why should IR products avoid offensive code names and unfounded speculation?
+    • Because SIEMs cannot parse them
+    • None of the above are correct
+    • Because executives do not read them
+    • Because TLP forbids code names
+    √ Because shared products may leak and become public
+
+20. In the Hive takedown (2023), how did law enforcement help victims?
+    √ It provided decryption keys captured from the attackers
+    • It rebuilt their networks
+    • None of the above are correct
+    • It issued public apologies
+    • It paid the ransom on their behalf
+
+21. What is the main purpose of a notification plan?
+    √ Specify who must be informed and how quickly
+    • Assign firewall rules
+    • Set backup retention periods
+    • Define malware signatures
+    • Choose forensic imaging tools
+
+22. Which plan defines channels, templates, approvals and spokespersons?
+    • Network segmentation plan
+    • Evidence acquisition plan
+    • Asset depreciation plan
+    • Disaster recovery test plan
+    √ Communications plan
+
+23. Which plan primarily defines response responsibilities and decisions?
+    • Software licensing plan
+    • Backup rotation schedule
+    √ Incident-response plan
+    • Data classification inventory
+    • Public advertising plan
+
+24. Why should contact lists be kept current before an incident?
+    • To avoid documenting actions
+    • To reduce the number of security alerts
+    √ Responders must reach owners, vendors and authorities without delay
+    • To eliminate the need for a notification plan
+    • To substitute for secure messaging
+
+25. Which function is responsible for approving response actions and messages?
+    • Forensic technician alone
+    • Scribe
+    √ Incident lead
+    • External insurer
+    • Media journalist
+
+26. Who maintains the incident timeline, actions and decisions in the shared record?
+    √ Scribe or coordinator
+    • External auditor alone
+    • Customer support agent
+    • Social media manager
+    • Press spokesperson
+
+27. Who normally leads investigation and containment and reports technical facts?
+    √ Technical lead
+    • Communications liaison
+    • Management sponsor
+    • Insurer
+    • Regulator
+
+28. Which function drafts updates for managers, employees, partners and PR?
+    • Insurance adjuster
+    • Firewall administrator alone
+    √ Communications liaison
+    • Evidence custodian alone
+    • Payroll manager
+
+29. Which team advises on evidence, disclosure duties and permissible sharing?
+    • Procurement alone
+    • Human resources alone
+    • Marketing interns
+    • External media
+    √ Legal and compliance
+
+30. Who makes business decisions about downtime, budget and disclosure?
+    • Log collector
+    √ Management sponsor
+    • Threat actor
+    • Anonymous commenter
+    • SOC alert alone
+
+31. Which framework outcome is concerned with notifying internal and external stakeholders?
+    √ NIST CSF 2.0 RS.CO-02
+    • NIST CSF 2.0 RS.MI-01
+    • MITRE ATT&CK T1059
+    • NIST CSF ID.AM-01
+    • ISO asset valuation
+
+32. Which framework outcome covers information sharing with designated stakeholders?
+    • NIST CSF 2.0 GV.RR-01
+    √ NIST CSF 2.0 RS.CO-03
+    • NIST CSF PR.AA-01
+    • ATT&CK T1566
+    • NIST CSF DE.CM-01
+
+33. Which activity is listed in FIRST CSIRT coordination services?
+    • Cloud instance pricing
+    • Software procurement auctions
+    • Employee vacation scheduling
+    • Hardware performance benchmarking
+    √ Media communication
+
+34. What does 'need-to-know' mean during incident response?
+    • Let the reporter decide disclosure unilaterally
+    • Restrict facts only to the CEO
+    • Publish every indicator publicly
+    • Give every employee complete forensic images
+    √ Disclose details only to people who need them for their tasks
+
+35. Why maintain a single shared incident record?
+    • To eliminate the need for a timeline
+    • To avoid collecting evidence
+    • To replace every stakeholder message
+    √ To prevent conflicting facts and updates across teams
+    • To hide incident impact
+
+36. Which data belongs in the single source of truth?
+    • Only marketing materials
+    √ Indicators, affected hosts, findings and response actions
+    • Only employee salaries
+    • Only the final press release
+    • Only antivirus licence keys
+
+37. What is the 'Spreadsheet of Doom' in the lecture?
+    • A ransomware payment tracker only
+    • A password vault for executives
+    √ A shared spreadsheet for incident indicators, resources and actions that can become unwieldy
+    • A malware family that corrupts spreadsheets
+    • A mandatory government report template
+
+38. What is a drawback of sending status updates too frequently?
+    • Technical containment becomes illegal
+    • All updates become public
+    • Regulatory clocks stop
+    √ Readers disengage when messages contain no new information
+    • Evidence is automatically deleted
+
+39. What is a drawback of updating stakeholders too rarely?
+    • Attackers cannot be detected
+    • Every update becomes automatically classified RED
+    • Logs are overwritten instantly
+    √ Every update must re-explain the incident and momentum is lost
+    • A new report is no longer needed
+
+40. What should each agreed status update clearly specify?
+    • An unapproved shutdown order
+    • A public list of all credentials
+    √ The time of the next update
+    • A guaranteed final attribution
+    • A promise of no impact
+
+41. Which update schedule is suggested for the response team?
+    • Daily public press briefings
+    • One annual review only
+    • No communication until recovery
+    √ Short stand-ups at shift changes and after major findings
+    • Unscheduled personal messages only
+
+42. When should management receive an unscheduled incident update?
+    • Only when a journalist asks
+    • Only once a month
+    • Only if every host is restored
+    • Only after a court judgment
+    √ Immediately after a major change
+
+43. What does SITREP stand for in incident communication?
+    √ Situation report
+    • System intrusion tactical recovery evaluation plan
+    • Single internal telemetry repository
+    • Security internet transfer protocol
+    • Standard insurance transaction receipt
+
+44. Which SITREP section distinguishes evidence from unanswered questions?
+    √ Confirmed facts and not yet known
+    • Hardware depreciation and renewal
+    • Public relations and advertising
+    • Vendor discounts and purchasing
+    • Payroll and staffing
+
+45. Which SITREP section identifies a manager's required choice and deadline?
+    √ Decisions needed
+    • Training attendance
+    • Asset inventory
+    • Threat actor biography
+    • Communications history alone
+
+46. Why include a TLP marking on a SITREP?
+    • To prove the incident is over
+    • To encrypt disks automatically
+    • To identify malware hashes
+    • To set server CPU limits
+    √ To show how far the information may be shared
+
+47. What is an example of an out-of-band communication method?
+    • The compromised corporate mailbox
+    • An unverified message sent through the hacked domain
+    • The same shared inbox with a new subject line
+    √ A prearranged separate phone or chat outside compromised systems
+    • A public comment on the attacker’s site
+
+48. Why might changing a password fail to remove an attacker from an email account?
+    • The firewall must be rebooted
+    • The password always reverts
+    √ Existing authenticated sessions may remain active
+    • All emails become encrypted
+    • The account is necessarily deleted
+
+49. Which 2024 incident illustrates compromised executive and security-team mailboxes?
+    • Colonial Pipeline 2021
+    • Hive takedown 2023
+    • Norsk Hydro 2019
+    • Equifax 2017
+    √ Microsoft Midnight Blizzard
+
+50. What is the best way to describe uncertain attacker attribution in an update?
+    • Name a country immediately
+    • State speculation as a proven conclusion
+    • Ask staff to post theories online
+    √ Label it as unconfirmed and avoid presenting guesses as facts
+    • Delete all timestamps
+
+51. Why choose neutral incident code names?
+    • A law requires all names to be numeric
+    • Names eliminate the need for TLP
+    √ Names may leak and offensive labels can damage trust
+    • Only the attacker reads the names
+    • Neutral names automatically encrypt messages
+
+52. In the lecture's bank severity example, what does 'high' mean?
+    • One phishing email was blocked
+    • A single process is slightly slower
+    √ No business process can be performed
+    • An employee forgot a password
+    • One scheduled patch was postponed
+
+53. In the lecture's bank severity example, what does 'medium' mean?
+    • A media statement was issued
+    • Every process has permanently stopped
+    √ Several business processes cannot be performed
+    • No process is affected
+    • Only one process is slightly less effective
+
+54. Which internal recipients are added for a high-category bank incident?
+    √ The Management Board
+    • Only the software vendor
+    • Only the help desk
+    • Only external journalists
+    • Only social media followers
+
+55. What should executive communication prioritise?
+    • Raw packet payloads
+    • A screenshot of each firewall entry
+    • A full malware disassembly
+    √ Business impact and decisions about operations, money and mission
+    • Every SIEM alert field
+
+56. Why put an executive summary first?
+    • It removes the need for evidence
+    • Technical indicators are forbidden
+    • It automatically satisfies all reporting laws
+    • It hides unknowns
+    √ Senior decision-makers need key points quickly
+
+57. Which content is especially useful to technical responders?
+    • An image of an indicator list
+    • Only marketing analytics
+    • An unsupported guess about attackers
+    • Only an emotional press statement
+    √ Machine-readable indicators and rules such as STIX, YARA or Snort
+
+58. Why should a technical report reference source evidence?
+    • It substitutes for forensic work
+    • It makes indicators impossible to reuse
+    √ Readers can trace each finding and verify it
+    • It avoids all feedback
+    • It guarantees attacker attribution
+
+59. Why should indicator lists not be embedded only as images?
+    • Images are forbidden by TLP
+    √ Analysts may be unable to copy and process the values
+    • Images make indicators more accurate
+    • Images are always confidential
+    • Images automatically reveal the sender
+
+60. What should a staff alert do when phishing is suspected?
+    • Ask staff to forward incident details publicly
+    • Promise that follow-on scams are impossible
+    • Encourage staff to contact journalists
+    • Tell staff to ignore suspicious emails
+    √ Provide one clear channel to report suspicious messages
+
+61. Which follow-on risk should staff be warned about after a public incident?
+    • Automatic cancellation of all contracts
+    • Immediate expiry of all backups
+    • Mandatory deletion of all logs
+    • A guarantee that passwords are safe
+    √ Fake security-update phishing messages
+
+62. Why should incident notes include exact timestamps and time zones?
+    √ They support a defensible timeline and later legal review
+    • They prove no data was stolen
+    • They identify attackers without investigation
+    • They replace the source system logs
+    • They eliminate the need to preserve evidence
+
+63. Which rule applies to incident documentation that may reach a court?
+    • Publish confidential evidence publicly
+    • Present every estimate as certain
+    √ Separate observed facts from hypotheses and keep sources
+    • Avoid recording decisions
+    • Delete handwritten notes immediately
+
+64. Which stakeholder typically needs information about covered costs and response vendors?
+    • Printer manufacturer
+    • Unrelated retailer
+    • Random social media followers
+    √ Cyber insurer
+    • Internal cafeteria
+
+65. What should be preserved for a cyber-insurance claim?
+    √ Evidence of downtime, response costs and external services
+    • Only the list of public comments
+    • Only the incident code name
+    • Only employee opinions
+    • Only the holding statement
+
+66. Why should partners and suppliers be informed promptly about relevant indicators?
+    • It proves attribution
+    √ Connected systems or shared data may also be at risk
+    • It exempts the firm from notifications
+    • It makes evidence preservation unnecessary
+    • It cancels all contracts automatically
+
+67. What can law enforcement do that a private victim organisation generally cannot?
+    • Replace internal incident leadership
+    • Guarantee no customer will complain
+    • Declare TLP restrictions invalid
+    • Publish unverified blame without consequence
+    √ Exercise legal powers such as seizures and arrests
+
+68. What is the lecture's guidance about hacking back?
+    • It replaces notifying law enforcement
+    • It is the first required containment step
+    • It is compulsory for all banks
+    • It must precede preserving evidence
+    √ Private organisations should not conduct unauthorised counterattacks
+
+69. What did cooperation with law enforcement help recover after Colonial Pipeline in 2021?
+    • All company email accounts
+    • A full customer database
+    √ About $2.3 million of the ransom payment
+    • Every encrypted backup
+    • The entire pipeline infrastructure
+
+70. What approximate ransom amount did Colonial Pipeline initially pay, according to the lecture?
+    • No ransom was paid
+    • Over $1 billion
+    • Approximately $130 million
+    √ Nearly $5 million
+    • About $10,000
+
+71. What approximate payments did the Hive disruption reportedly prevent?
+    • About $57 million in salaries
+    • About $100,000 in fines
+    √ About $130 million in ransom payments
+    • Nearly $5 million in insurance refunds
+    • About $2.3 million in stock losses
+
+72. What amount was paid in the Uber 2016 cover-up, disguised as a bug bounty?
+    • $2.3 million
+    • $500
+    • $130 million
+    √ $100,000
+    • $57 million
+
+73. Which rule of sharing is violated when indicators go to a third party without approval?
+    • Withhold all feedback
+    √ Get permission before external disclosure
+    • Always publish immediately
+    • Share only verbally
+    • Avoid tracking recipients
+
+74. What is a useful example of translatable threat intelligence?
+    √ A list of actionable IPs, domains and file hashes with context
+    • A private joke about the attacker
+    • An unlabelled rumour
+    • A vendor-only encrypted screenshot
+    • An unsupported political guess
+
+75. What qualities should a team demonstrate when an outsider reports a breach?
+    √ Actionability, confidentiality and operational security
+    • Unverified attribution and broad forwarding
+    • Unrestricted deletion of evidence
+    • Secrecy from all investigators
+    • Publicity, speed and speculation
+
+76. What preparation helps an external researcher report an incident?
+    • A public page listing admin passwords
+    • An anonymous unmonitored chat room
+    • Disabling all security email
+    • A rule rejecting all third-party reports
+    √ A published security contact or responsible-disclosure inbox
+
+77. What should a customer breach notice explain about affected data?
+    • Only the names of internal investigators
+    • Only the cost of server replacement
+    • Only the CEO’s calendar
+    • Only the exact malware code
+    √ Confirmed categories of affected information and possible consequences
+
+78. What should customer notices include as a practical next step?
+    • A demand to send passwords by email
+    • An attachment containing raw forensic images
+    √ Clear protective actions and a contact channel
+    • Unverified blame of a country
+    • An instruction to ignore all updates
+
+79. What does a sector ISAC primarily provide?
+    • A compulsory ransom marketplace
+    • An official criminal court verdict
+    √ Trusted indicator-sharing among organisations in the same industry
+    • A replacement for internal incident records
+    • A corporate payroll service
+
+80. Which label permits sharing only among the named recipients with no onward disclosure?
+    • TLP:GREEN
+    √ TLP:RED
+    • TLP:AMBER
+    • TLP:CLEAR
+    • TLP:AMBER+STRICT
+
+81. Which label permits sharing within an organisation and with its clients on a need-to-know basis?
+    • TLP:RED
+    √ TLP:AMBER
+    • TLP:GREEN
+    • TLP:CLEAR
+    • TLP:AMBER+STRICT
+
+82. Which label permits community sharing but prohibits public channels?
+    • TLP:BLACK
+    • TLP:AMBER+STRICT
+    √ TLP:GREEN
+    • TLP:RED
+    • TLP:CLEAR
+
+83. Which former TLP label was replaced by TLP:CLEAR?
+    √ TLP:WHITE
+    • TLP:BLUE
+    • TLP:ORANGE
+    • TLP:BLACK
+    • TLP:PURPLE
+
+84. Why is unofficial 'TLP:BLACK' discouraged in the lecture?
+    √ Information no one can act on is rarely useful
+    • It guarantees encryption
+    • It is the mandatory label for every regulator
+    • It permits unlimited publication
+    • It replaces TLP:GREEN
+
+85. Under the Azerbaijan CII rules in the lecture, when should the relevant cyber centre be informed of attacks?
+    √ Immediately, with real-time incident information
+    • Only when a bank pays a ransom
+    • Only after a press conference
+    • Within one month in every case
+    • Only after 90 days
+
+86. How far in advance must a CII operator inform its cyber centre of a planned penetration test?
+    • At least two years
+    • Within 30 minutes
+    • After the test is complete
+    √ At least 7 days
+    • Exactly one working day
+
+87. What minimum period for event-log retention is stated for Azerbaijan CII operators?
+    • At least ten years
+    • Exactly 24 hours
+    • Only 90 days
+    √ At least one year
+    • Only seven days
+
+88. What is a 'critical case' (kritik hal) in the lecture's CII rules?
+    • An approved maintenance window
+    • Every employee password reset
+    √ An incident causing prolonged CII stoppage or serious security breaches with significant harm
+    • A routine software update
+    • Any harmless failed login
+
+89. Which Azerbaijani body is identified as operating CERT.gov.az?
+    • Central Bank of Azerbaijan
+    √ Special Communication and Information Security State Service (SSSCIS)
+    • Ministry of Justice
+    • A private insurer
+    • European Commission
+
+90. What does Article 9.12 of Azerbaijan's Personal Data Law address in the lecture?
+    • Mandatory public disclosure within 24 hours
+    • A ban on encryption
+    • Approval of ransom payments
+    • Retention of credit cards indefinitely
+    √ Audit journals for data collection, processing and protection
+
+91. What is the deadline cited for responding to competent-authority requirements under Personal Data Law Article 10.6?
+    • Exactly one hour
+    • 30 calendar days
+    • 72 hours
+    √ 7 working days
+    • 5 working days
+
+92. According to the lecture, does Azerbaijan's Personal Data Law itself impose a GDPR-style fixed 72-hour breach deadline?
+    • Yes, but only for paper records
+    • No organisations are ever required to notify anyone
+    √ No, sector, contractual or foreign rules may separately apply
+    • Yes, all incidents must be disclosed within 72 hours
+    • Yes, every attempted login requires it
+
+93. Who signs the high-category bank incident report under the cited CBAR rule?
+    • The cyber-insurance broker
+    • The journalist covering the breach
+    • A random SOC analyst
+    √ Chairman of the Management Board using an enhanced electronic signature
+    • The customer who reported it
+
+94. Which two times are separately recorded in a CBAR high-category incident report?
+    • Time of payroll approval and finance audit
+    • Time of patch installation and licence renewal
+    • Time of press interview and CEO appointment
+    √ Time of occurrence and time of detection
+    • Time of publication and time of stock-market close
+
+95. In a CBAR incident report, which currency is used to report damage?
+    • Bitcoin only
+    • Pounds sterling only
+    √ Manats
+    • Euros only
+    • Yen only
+
+96. Under NIS2 as presented in the lecture, when is the early warning due?
+    • Only after a final report
+    • Within one year
+    √ Within 24 hours of becoming aware of a significant incident
+    • Within 72 days
+    • Within 5 working days
+
+97. Under NIS2 as presented in the lecture, when is the incident notification due?
+    • Within 7 working days
+    √ Within 72 hours
+    • Only after litigation
+    • Within 5 years
+    • Within 90 days
+
+98. Under NIS2 as presented in the lecture, when is the final report due?
+    • Within six years
+    √ Within one month
+    • Immediately on the first alert
+    • Within 24 minutes
+    • Within five working days
+
+99. What should the notification decision record preserve?
+    • Only an attacker nickname
+    • Only the accounting invoice
+    • Only public social media comments
+    √ Awareness time, confirmed facts, applicable rules, decision, deadline and decision-maker
+    • Only the last SOC alert
+
+100. Which five principles does the lecture list for public incident communication?
+    √ Fast, accurate, consistent, simple and empathetic
+    • Speculative, lengthy, anonymous, vague and combative
+    • Unapproved, emotional, contradictory, detailed and rushed
+    • Silent, selective, complex, slow and accusatory
+    • Secretive, delayed, defensive, technical and informal
+
+101. Why should an organisation use one authorised spokesperson?
+    • To publish raw evidence automatically
+    • To remove the need for a legal review
+    √ To keep public messages consistent across channels
+    • To avoid contacting customers entirely
+    • To prevent employees from reporting phishing
+
+102. What should an initial holding statement avoid?
+    • Giving the next-update time
+    √ Guessing the cause, attacker or number affected
+    • Acknowledging the incident
+    • Explaining that investigation is underway
+    • Providing an official contact channel
+
+103. What is the recommended main online channel for public incident updates?
+    √ An update page under the organisation's known website domain
+    • An unverified look-alike domain
+    • An attacker-controlled forum
+    • A link that requests customer passwords
+    • A private employee spreadsheet
+
+104. What did the Equifax 2017 communications case warn about?
+    • A missing forensic timeline at Microsoft
+    • Mandatory publication of all ransomware keys
+    √ Look-alike sites and incorrect social-media links that can misdirect victims
+    • Excessive use of TLP:GREEN
+    • A requirement to avoid all customer notices
+
+105. After an incident, what should the team do with the communications plan?
+    √ Review feedback and update contacts, templates, channels and approvals
+    • Forbid lessons learned
+    • Assume every contact remains valid forever
+    • Delete all correspondence
+    • Stop all future notification planning
+
+106. After an incident, what may become appropriate for previously TLP:RED information?
+    • Keep every detail permanently unusable
+    • Publish all secrets without review
+    • Erase all indicators
+    • Treat every detail as a confirmed legal finding
+    √ Reclassify appropriate details to AMBER or GREEN to support learning
