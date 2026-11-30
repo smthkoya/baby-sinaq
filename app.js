@@ -10,6 +10,9 @@ const MODULE_SUBJECTS = {
     { file: "questions_ir_lecture2.txt", label: "Lecture 2" },
     { file: "questions_ir_lecture3.txt", label: "Lecture 3" },
     { file: "questions_ir_lecture4.txt", label: "Lecture 4 — Investigation and Analysis" },
+    { file: "questions_ir_lecture5.txt", label: "Lecture 5 — Communication and Coordination" },
+    { file: "questions_ir_lectures6_7.txt", label: "Lectures 6 & 7 — Recovery and Post-Incident" },
+    { file: "questions_ir_lecture8.txt", label: "Lecture 8 — Red vs. Blue Team" },
   ],
   linux: [
     { file: "questions_linux_module1.txt", label: "Module 1" },
