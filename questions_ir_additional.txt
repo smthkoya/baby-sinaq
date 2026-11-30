@@ -1,0 +1,1931 @@
+1. In NIST SP 800-86, what are the four phases of the digital forensic process, in order?
+    • Collection, Analysis, Examination, Reporting
+    • Identification, Collection, Analysis, Presentation
+    √ Collection, Examination, Analysis, Reporting
+    • Preservation, Examination, Interpretation, Reporting
+
+2. Which list shows sources in the correct order of volatility (most volatile first), according to RFC 3227?
+    • Disk, memory, temporary file systems, remote logging data, archival media
+    • Remote logging data, memory, disk, temporary file systems, archival media
+    • Archival media, disk, temporary file systems, memory, remote logging data
+    √ Memory / process table / ARP cache, temporary file systems, disk, remote logging data, archival media
+
+3. A responder suspects a fileless implant is running on a server. What is the best approach regarding evidence?
+    • Power the server off immediately to freeze its state on disk
+    • Reboot into safe mode and run an antivirus scan
+    √ Isolate the host from the network but keep it powered on, then capture memory
+    • Delete the suspicious scheduled task first, then image the disk
+
+4. Which procedure best protects evidence integrity when acquiring a disk?
+    √ Take a bit-for-bit image through a write-blocker, hash it at acquisition, analyse only the copy and re-verify the hash
+    • Copy only the suspicious folders to an external drive and record the file names
+    • Mount the original disk read-write, run EDR scripts, then hash it afterwards
+    • Image the disk, then analyse the original and keep the image as a spare
+
+5. What is the main job of live response?
+    • To replace dead-disk forensics because it recovers every artifact
+    √ To tell you quickly whether a system needs deeper analysis, ideally automated through EDR
+    • To prove attribution to a specific threat group
+    • To fully reverse engineer malware found on a live host
+
+6. Why is memory analysis especially valuable against 'fileless' malware?
+    • RAM images contain a complete copy of the disk's unallocated space
+    • Memory is never encrypted, so hashes of RAM always match known samples
+    • Fileless malware always writes a temporary file that RAM scanning can recover
+    √ Every process needs RAM to run, so hidden or injected code, C2 connections and keys can appear even when nothing is on disk
+
+7. Which pairing of network-flow pattern and likely meaning is correct?
+    • Port 445 connections from a compromised host to many internal hosts: exfiltration to the internet
+    • Long session to a never-seen domain with large bytes out: normal C2 check-in
+    √ Frequent, regular, short, low-byte connections: malware beaconing to C2
+    • Connection to a known-bad IP: harmless dual-use traffic
+
+8. Which network analysis technique stores very little per record, so it can keep months of history, but cannot see content?
+    • Full content analysis, e.g., Arkime, Wireshark
+    • Signature-based analysis with Snort or Suricata
+    • TLS decryption at the proxy
+    √ Traffic (flow) analysis, e.g., NetFlow, Zeek, SiLK
+
+9. An analyst must understand every capability of a sample, including code paths that never execute in a sandbox. Which method fits?
+    • Basic static analysis (hashes, strings, file type)
+    • Basic dynamic analysis in a monitored sandbox
+    • Fuzzy hashing with SSDeep
+    √ Advanced static analysis (reverse engineering with IDA Pro or Ghidra)
+
+10. Why should an analyst check a file's magic bytes (e.g., 4D 5A) or use the 'file' tool instead of trusting the extension?
+    • Extensions are not stored on NTFS volumes
+    √ The extension can be faked; magic bytes reveal the real file type (4D 5A = Windows executable)
+    • Magic bytes reveal the compile date of the sample
+    • The 'file' tool is the only way to compute a SHA-256 hash
+
+11. In David Bianco's Pyramid of Pain, which order runs from easiest to hardest for the adversary to change?
+    • Hash values, domain names, IP addresses, tools, network/host artifacts, TTPs
+    √ Hash values, IP addresses, domain names, network/host artifacts, tools, TTPs
+    • IP addresses, hash values, domain names, artifacts, TTPs, tools
+    • Hash values, IP addresses, artifacts, domain names, tools, TTPs
+
+12. An attacker logged in through the VPN using stolen credentials; the VPN had no MFA. What are the vector and the root cause?
+    • Vector: missing MFA; root cause: stolen credentials
+    • Vector: exploitation of a VPN vulnerability; root cause: password reuse
+    √ Vector: valid accounts (stolen credentials); root cause: MFA not enforced on the VPN
+    • Vector and root cause are the same thing: the VPN
+
+13. According to Mandiant M-Trends 2026, which initial access vector was #1 for the sixth year in a row?
+    • Stolen credentials
+    • Voice phishing
+    • Prior compromise
+    √ Exploits (32%)
+
+14. What was the global median dwell time in 2025 according to M-Trends 2026?
+    • 11 days (down from 14 days in 2024)
+    • 122 days
+    • 247 days
+    √ 14 days (up from 11 days in 2024)
+
+15. What does 'patient zero' mean in an investigation?
+    • The host that sent the phishing email to the victim
+    • The host with the highest number of alerts
+    √ The first compromised host or account: find the earliest malicious event, then work backwards and forwards
+    • The first host the SOC isolates
+
+16. Your evidence covers Delivery and C2 but nothing for Installation in the kill chain. What is the best next step?
+    √ Search for persistence (services, scheduled tasks, new accounts) because empty phases are open questions
+    • Conclude the attacker installed nothing
+    • Declare the incident contained
+    • Re-image the delivery host and close the case
+
+17. What changed in MITRE ATT&CK v19 (April 2026)?
+    √ Defense Evasion was split into Stealth and Defense Impairment, giving 15 Enterprise tactics
+    • Persistence and Privilege Escalation were merged, giving 13 tactics
+    • A new tactic called Attribution was added
+    • Resource Development was removed, leaving 13 tactics
+
+18. An analyst finds a C2 IP, searches for other malware that uses it, then looks for internal hosts that contacted it. Which Diamond Model pivot is this?
+    √ Infrastructure, then Capability, then Victim
+    • Adversary, then Capability, then Infrastructure
+    • Victim, then Infrastructure, then Adversary
+    • Capability, then Adversary, then Victim
+
+19. Which combination of traces best indicates PsExec-style remote execution?
+    √ Service installed (7045/4697), network logon 4624 type 3, access to the ADMIN$ share
+    • Scheduled task created (4698) and RDP logon 4624 type 10
+    • Account created (4720) and added to a local group (4732)
+    • Audit log cleared (1102) and explicit-credential logon (4648)
+
+20. What should you do first when merging timestamps from several log sources?
+    • Merge by file-system times and fix time zones later
+    • Use the local time of the most trusted source
+    √ Record each source's time zone and clock offset and normalise everything to UTC before merging
+    • Sort alphabetically by hostname, then by time
+
+21. Why can standard 90-day log retention be a problem, according to the lecture?
+    • Logs older than 90 days are legally inadmissible
+    √ Some threats (e.g., BRICKSTORM, nearly 400 days of dwell time) can predate the logs, leaving you blind to initial access
+    • SIEMs cannot normalise logs older than 90 days
+    • Retention only matters for firewall logs
+
+22. What is the correct way to use an Analysis of Competing Hypotheses (ACH) matrix?
+    • Collect evidence that confirms the most likely hypothesis
+    • Let the team vote for the preferred hypothesis
+    √ Try to disprove hypotheses; drop those with no support and keep the one least contradicted by evidence
+    • Weight each piece of evidence by the seniority of the analyst who found it
+
+23. Five news sites say a specific group is behind an attack, so the analyst accepts it without checking; all five repeat one original source. Which bias is this?
+    • Anchoring bias
+    √ Bandwagon effect
+    • Availability bias
+    • Confirmation bias
+
+24. How was the Storm-0558 intrusion into Microsoft cloud email first detected in 2023?
+    √ A US federal agency used enhanced mailbox audit logging (the MailItemsAccessed event) and a rule against the normal baseline
+    • An EDR alert on the Exchange servers
+    • An antivirus signature on an employee laptop
+    • A ransom note left in executive mailboxes
+
+25. Equifax's traffic-inspection device failed to see the attack for months. Why?
+    • The attackers disabled the IDS with a stolen admin account
+    • Logs were retained for only 30 days
+    √ An expired digital certificate meant encrypted traffic passed uninspected for about 10 months
+    • A firewall rule change blocked sensor traffic
+
+26. Ransomware encrypts a patient database but nothing is copied out. Under the EDPB categories, what kind of personal data breach is this?
+    √ An availability breach (loss of access to or destruction of personal data)
+    • Not a breach, because no data was exfiltrated
+    • A confidentiality breach only
+    • An integrity breach only
+
+27. Why is metadata/volume monitoring often more reliable than content-based DLP for spotting exfiltration?
+    • Volume monitoring can decrypt TLS traffic automatically
+    • DLP cannot inspect file names
+    • Content inspection is illegal under GDPR
+    √ If an attacker steals 5 GB they must move 5 GB however it is encrypted, whereas DLP is defeated by splitting files, character substitution or TLS
+
+28. Which pairing of GDPR articles and duties is correct?
+    • Art. 33: notify individuals within 24 hours; Art. 34: notify the authority within 72 hours
+    √ Art. 33: notify the authority within 72 hours of becoming aware (unless unlikely to risk rights); Art. 34: inform individuals if high risk
+    • Art. 33: notify the authority within 72 hours of the attack starting, in every case
+    • Art. 34: notify all individuals of any breach within 60 days
+
+29. What were the root causes of the 2024 Snowflake customer breaches (UNC5537)?
+    • A zero-day vulnerability in the Snowflake platform
+    • A trojanized update from the vendor
+    √ Infostealer-stolen credentials, accounts without MFA, credentials never rotated and no network allow-lists
+    • A misconfigured Snowflake firewall exposing the control plane
+
+30. What did the Change Healthcare case teach about breach magnitude?
+    √ Scope can almost double as stolen data is analysed, so present early numbers as estimates and keep validating
+    • Early figures should be published as final to maintain trust
+    • Magnitude is fixed once exfiltrated bytes are measured
+    • Regulators accept only the first estimate
+
+31. Which NIST CSF 2.0 category covers incident notification and information sharing in the Respond function?
+    √ RS.CO (Incident Response Reporting and Communication)
+    • RS.AN (Incident Analysis)
+    • RS.MI (Incident Mitigation)
+    • DE.AE (Adverse Event Analysis)
+
+32. Which set of documents should be prepared before an incident?
+    • IR plan, business continuity plan, disaster recovery plan
+    √ Incident-response plan, notification plan, communications plan (plus current contact documentation)
+    • Notification plan, SLA, risk register
+    • Communications plan, hot wash template, runbook
+
+33. Who keeps the 'single source of truth' (timeline, actions, decisions) during an incident?
+    • The incident lead
+    • The communications liaison
+    √ The scribe / coordinator
+    • The management sponsor
+
+34. Why does a single source of truth matter for communication?
+    • It replaces the need for status updates
+    • It lets responders skip documentation
+    • It is required by TLP 2.0
+    √ Everyone works from the same facts, so messages to management and outsiders do not contradict each other
+
+35. Which statement about update rhythm is correct?
+    √ Agree frequency with stakeholders and always state the time of the next update
+    • Send updates as often as possible so no one misses information
+    • Send one update at the end to avoid contradictions
+    • Updates should be sent only when management asks
+
+36. Which elements belong in a good status update (SITREP)?
+    √ TLP marking, confirmed facts separate from estimates, owners and deadlines, decisions needed and the next update time
+    • Suspected attacker identity, full IOC list inline, public apology
+    • Raw log excerpts, speculation on cause, a request for silence
+    • Only a summary of impact without owners
+
+37. What was the lesson of Microsoft's Midnight Blizzard incident (January 2024) for communication?
+    • Executives should not be told about incidents until confirmed
+    √ The mailboxes used to coordinate response may be read by the attacker, so use pre-arranged out-of-band channels
+    • Email is safe if encrypted in transit
+    • Legal teams should not use corporate chat
+
+38. In the CBAR bank example, which description of a High-severity incident is correct?
+    √ No business process can be performed; the Management Board is informed and a report goes to the Central Bank within 5 working days
+    • Several processes cannot be performed; report to the Central Bank within 24 hours
+    • One process is less effective; report to the Central Bank within 5 working days
+    • No process can be performed; report within 72 hours of detection
+
+39. Which practice is recommended when writing for technical teams?
+    • Paste indicator lists as images for readability
+    • Use vendor-only formats for consistency
+    √ Attach machine-readable content (STIX, YARA, Snort) with references and a feedback channel
+    • Classify everything at the highest level to prevent leaks
+
+40. Which of these is NOT one of the four rules of engagement for sharing intelligence externally?
+    √ Share everything publicly so that peers are warned quickly
+    • Get permission before sharing
+    • Know who you share with
+    • Have a feedback method
+
+41. What does TLP:AMBER+STRICT allow, compared with TLP:AMBER?
+    √ AMBER+STRICT: share only within the recipient's own organisation; AMBER: within the organisation and its clients, need-to-know
+    • AMBER+STRICT: share with clients too; AMBER: organisation only
+    • Both allow sharing within the community but not publicly
+    • AMBER+STRICT allows sharing publicly after 30 days
+
+42. Which TLP 2.0 label permits sharing within a community but not through public channels?
+    • TLP:AMBER
+    • TLP:CLEAR
+    √ TLP:GREEN
+    • TLP:AMBER+STRICT
+
+43. An outside party notifies you of suspicious activity. Which three concerns should you address to build trust?
+    • Attribution, publicity and cost
+    √ Actionability, confidentiality and operational security
+    • Speed, brevity and legal liability
+    • Compliance, insurance and attribution
+
+44. Which item should NOT normally be in a notification to affected customers?
+    √ A technical IOC list and speculation about the attacker
+    • Which categories of data were affected
+    • What you should do (change password, watch for scams)
+    • A named contact point or hotline
+
+45. Which statement about working with law enforcement is correct?
+    • Law enforcement should be contacted only after the ransom is paid
+    √ Hacking back is illegal for private organisations, and a dollar estimate of the incident helps engage them
+    • Private firms may hack back if they preserve chain of custody
+    • Evidence is unnecessary because the police will collect it
+
+46. What happened in the Colonial Pipeline case (2021) regarding cooperation with law enforcement?
+    • Colonial refused to pay and recovered all data from backups
+    √ Colonial paid nearly $5 million, worked with the FBI, and the DOJ recovered about $2.3 million
+    • The FBI paid the ransom on Colonial's behalf
+    • The DOJ recovered the full ransom within a day
+
+47. What was the main lesson of the Uber 2016 breach cover-up?
+    • Bug bounties should never be used
+    • Ransom payments are always illegal
+    • Customers should be notified within 24 hours
+    √ The cover-up, not the breach, led to the criminal conviction of the former security chief
+
+48. In Azerbaijan's CII Security Rules (Cabinet Decision No. 229, 2023), who performs the competent authority functions?
+    • The Central Bank of Azerbaijan
+    • The Ministry of Digital Development and Transport
+    √ The State Security Service (jointly with SSSCIS for state bodies)
+    • The Ministry of Justice
+
+49. Which pair of requirements comes from Azerbaijan's CII Security Rules?
+    • Keep event logs for 90 days; inform the cyber center 30 days before a test
+    • Keep event logs for six months; inform the cyber center 7 days after a test
+    √ Keep event logs for at least one year; inform the cyber center at least 7 days before a penetration test
+    • Keep event logs for five years; send incident data to the Central Bank in real time
+
+50. Which statement about Azerbaijan's Law 'On Personal Data' (No. 998-IIIQ) is correct, according to the lecture?
+    • It requires notifying the authority within 72 hours of any breach
+    √ The consolidated law sets no GDPR-style breach notification deadline, so check sector rules, contracts and foreign laws
+    • It requires notifying all data subjects within 5 working days
+    • It requires reporting every breach to the Central Bank
+
+51. Which pairing of notification clock and rule is correct?
+    • GDPR authority notification: 24 hours; NIS2 early warning: 72 hours
+    • CBAR high-category report: 72 hours; GDPR: 5 working days
+    • CII cyber center: 5 working days; NIS2 final report: one week
+    √ NIS2 early warning: 24 hours; NIS2 final report: one month
+
+52. What is the investigator's role in notification decisions?
+    • Investigators decide whether to notify the regulator
+    • Investigators should delay findings until the investigation is complete
+    • Investigators send the notification directly to data subjects
+    √ Findings start and feed the clock: record when the organisation became aware, what is confirmed and what is estimated; management and lawyers decide
+
+53. What does a holding statement do?
+    • Names the suspected attacker to reassure customers
+    • States that no customer data was affected until proven otherwise
+    • Provides technical details so experts can help
+    √ Acknowledges the incident, shows action, promises the next update time and gives a contact point, without guessing cause, attacker or scale
+
+54. Which public statement is best?
+    • "No customer data was affected."
+    • "A state-sponsored group attacked us."
+    • "An employee clicked a link."
+    √ "We are investigating what information may be affected."
+
+55. What went wrong in Equifax's 2017 breach communication?
+    • It refused to create a website
+    √ It used a separate domain and its social media account linked people to a look-alike fake site
+    • It notified customers before the regulator
+    • It published TLP:RED indicators
+
+56. When should recovery begin?
+    • As soon as the first affected system is identified
+    √ After the IR team confirms eradication, the vector is closed, compromised credentials are reset and monitoring is in place
+    • After the first backup completes
+    • When the regulator approves the recovery plan
+
+57. A payment service has RTO = 4 hours and RPO = 15 minutes. What does this mean?
+    • It may lose at most 4 hours of data and be down at most 15 minutes
+    • It must be backed up every 4 hours and tested every 15 minutes
+    • Both values measure how long backups are kept
+    √ It may be down at most 4 hours and may lose at most 15 minutes of data
+
+58. What is the typical order of restoration?
+    • Users, business applications, core services, identity, network
+    √ Identity, network and security tools, core services, business applications, users
+    • Business applications, identity, users, network, core services
+    • Core services, users, identity, business applications, network
+
+59. What do Brown and Roberts recommend for malware-infected systems, and why?
+    • Antivirus removal, because it is faster and equally reliable
+    • Reinstall over the existing disk, because it keeps user data
+    • Replace the hardware in every case
+    √ Reformat and rebuild, because it is the only way to be sure the malware and attacker changes are gone
+
+60. Why can restoring the most recent backup be dangerous after an intrusion?
+    • Recent backups are always incomplete
+    • Recent backups are encrypted by default
+    • Backups cannot be restored after a password reset
+    √ It may contain the attacker's tools or old vulnerabilities if taken after the compromise began
+
+61. Which description matches the 3-2-1 backup rule (plus recommended extras)?
+    • 3 copies, 2 offsite locations, 1 media type
+    √ 3 copies, 2 different media types, 1 offsite, with at least one copy offline; encrypt and test restores
+    • 2 copies, 3 media types, 1 online replica
+    • 3 copies on the same SAN with 2 snapshots
+
+62. After a domain compromise, what does Microsoft guidance say about the KRBTGT password?
+    • Reset it once
+    • Never reset it; rebuild the forest instead
+    √ Reset it twice
+    • Reset it only if Kerberos tickets are older than 10 hours
+
+63. Antivirus finds nothing, but the attacker may have 'lived off the land'. What is the best verification step?
+    √ Compare against the baseline, review scheduled tasks and services (T1053) and proxy settings (T1090), and hunt for abnormal use of legitimate tools
+    • Rely on the antivirus result and a reboot
+    • Delete all PowerShell and WMI components
+    • Check only file hashes against the golden image
+
+64. What should be agreed in advance for heightened monitoring after recovery?
+    • Only the list of IOCs to block
+    • Only which analyst is on call
+    • Nothing; it should be decided after the first alert
+    √ How long it lasts, who watches, what triggers going back to eradication and when to return to normal monitoring
+
+65. Which set of criteria best supports declaring the end of recovery?
+    • All backups restored and users logged in
+    • Management approval and no new alerts for an hour
+    √ Attacker removed, systems restored and verified, vector closed, credentials reset and documentation complete
+    • Patches deployed and the press statement published
+
+66. In the Road Runner example, what was the real fix?
+    • Applying the single missing patch
+    • Replacing the antivirus product
+    √ Fixing the patch process, because a 2018 vulnerability was still open on several hosts
+    • Blocking the attacker's IP addresses
+
+67. Which phase of the monitoring lifecycle is most often skipped?
+    • Creation
+    • Deployment
+    • Retirement
+    √ Testing
+
+68. How should a blame question be reframed for lessons learned?
+    • "Who clicked the phishing link?" becomes "Which user should be retrained?"
+    √ "Who clicked the phishing link?" becomes "Why did the email reach the user, and how fast was it reported?"
+    • "Who missed the alert?" becomes "Which analyst was on shift?"
+    • "Why didn't IT patch?" becomes "Which engineer owned the server?"
+
+69. Which action item from lessons learned is well formed?
+    • Improve backups soon
+    • Systems team to think about backup strategy
+    • Add a note to the playbook about backups
+    √ Create an offline backup of the directory; owner: Systems team; due: end of next quarter; verified by a restore test
+
+70. Which section is NOT normally part of an after-action report (AAR)?
+    • Executive summary
+    • Timeline and root cause
+    • Action plan with owner, deadline and status
+    √ Name and personal evaluation of the employee who caused the incident
+
+71. Which of these controls is correctly classified?
+    • MFA: detective; SIEM alerts: preventive; restore from backup: detective
+    √ File integrity monitoring: detective; MFA: preventive; restore from backup: corrective
+    • File integrity monitoring: corrective; CCTV: preventive; isolating a host: detective
+    • Firewall rules: corrective; EDR: preventive; incident response plan: detective
+
+72. Which statement about control frameworks is correct?
+    • ISO/IEC 27001:2022 has 18 controls; CIS Controls v8.1 has 93 controls in 4 themes
+    √ ISO/IEC 27001:2022 has 93 Annex A controls in 4 themes; CIS Controls v8.1 has 18 prioritised controls
+    • NIST CSF 2.0 has 20 control families; SP 800-53 has 6 functions
+    • CIS Controls v8.1 has 6 functions; CSF 2.0 has 18 controls
+
+73. Which MFA method is considered phishing-resistant?
+    √ FIDO2 / WebAuthn key or PKI smart card
+    • Push with number matching
+    • SMS or voice code
+    • Push notification (approve/deny)
+
+74. A workstation is compromised. Which pair of measures best limits the attacker's lateral movement?
+    • A longer password policy and daily backups
+    √ Network segmentation and least privilege
+    • More frequent awareness posters and a larger SIEM
+    • Full-disk encryption and a hardened browser
+
+75. What is 'privilege creep' and how is it addressed?
+    √ People accumulate access as they change jobs; regular access reviews remove what is no longer needed
+    • Attackers gradually escalate privileges; solved by patching
+    • Admins share a single account; solved by longer passwords
+    • Service accounts never expire; solved by network segmentation
+
+76. Which statement about zero trust is correct?
+    √ Being inside the network does not make a user or device trusted; every request is verified and breach is assumed
+    • Zero trust is a single product that replaces firewalls
+    • Trust is granted to devices on the corporate LAN
+    • It removes the need for logging and monitoring
+
+77. Which example is role-based training rather than general awareness?
+    • A short phishing module for all staff
+    • Posters and reminders in the office
+    √ Help desk identity-verification training
+    • A university cybersecurity degree
+
+78. Which pair correctly distinguishes an audit from an assessment/test?
+    • Audit: how effective are our defences? Assessment: do we comply?
+    • Both answer only whether policies exist
+    √ Audit: do we comply with requirements? Assessment: how well do our defences really work against real techniques?
+    • Audit uses attack emulation; assessment checks documents
+
+79. What is the correct cycle for closing the loop on findings?
+    • Finding, fix, report, close
+    • Risk rating, retest, finding, fix
+    • Finding, owner, report, archive
+    √ Finding, risk rating, owner and deadline, fix, retest
+
+80. In the colour shorthand, which team is neutral and sets the rules and referees an exercise?
+    • Purple team
+    • Black team
+    • Blue team
+    √ White team
+
+81. What distinguishes a red team from criminal attackers?
+    • Better tools and more skilled operators
+    √ Written authorisation, scope and rules, and the goal of improving defence
+    • Operating only outside business hours
+    • Having no objective beyond finding vulnerabilities
+
+82. What should a red team exercise help the organisation understand?
+    • How many vulnerabilities exist, ranked by CVSS
+    √ What would be detected, what would not, and how prepared the team is to respond
+    • Which employees fail phishing tests
+    • Whether the SOC can be replaced by automation
+
+83. Which activity asks 'Can a realistic adversary reach its objective unnoticed?', usually with the blue team uninformed?
+    √ Red team exercise
+    • Penetration test
+    • Vulnerability scan
+    • Tabletop exercise
+
+84. Which match of activity and typical output is correct?
+    √ Purple team exercise: tuned detections and retest results; tabletop: plan gaps and role clarity
+    • Vulnerability scan: attack narrative; red team: CVSS list
+    • Penetration test: tuned detections; purple: exploited paths
+    • Tabletop: detection gaps from live attacks; red team: role clarity
+
+85. A red team uses HTTP beacons over port 80, but the real adversary uses DNS for C2. What is the fix?
+    • Ask the blue team to tune only for HTTP beacons
+    • Replace red team exercises with vulnerability scans
+    √ Base the red team on a threat-intelligence profile of the real adversaries
+    • Let the red team choose whatever techniques work best
+
+86. What is the correct order of a red team engagement?
+    • Threat intelligence, execution, scope, reporting, retest
+    • Execution, scope, reporting, threat intelligence, remediation
+    √ Scope and rules of engagement, threat intelligence, execution, reporting, remediate and retest
+    • Scope, execution, threat intelligence, retest, reporting
+
+87. Which Rules of Engagement element lets the team confirm 'is this red team or a real attack?' and halt the test if needed?
+    • Out-of-bounds list
+    • Data handling clause
+    √ Emergency stop and deconfliction
+    • Timing windows
+
+88. How do red and blue teams use MITRE ATT&CK together?
+    √ Red plans emulation as techniques; blue marks each as detected / partly / missed; gaps become backlog items
+    • Blue plans the attack; red writes the detections
+    • Only red uses ATT&CK; blue uses D3FEND exclusively
+    • ATT&CK replaces the rules of engagement
+
+89. Which was a key finding in the CISA red team assessment (AA23-059A, 2022)?
+    • No MFA was configured anywhere in the network
+    • Domain controllers were unpatched against Zerologon
+    √ The krbtgt password had not been changed for over a decade
+    • No EDR had been deployed on any host
+
+90. After spearphishing was blocked in CISA's 2024 assessment (AA24-326A), how did the red team get in?
+    √ Through an unpatched internet-facing web server (XXE), and found a web shell left by a prior assessment
+    • Through stolen VPN credentials without MFA
+    • Through a trojanized vendor update
+    • Through a USB drop in the lobby
+
+91. Which statement about DORA and TIBER-EU is correct?
+    • DORA requires annual red team exercises for all companies
+    • TIBER-EU is a US NIST standard for pen testing
+    • DORA TLPT must be run in test environments only
+    √ DORA Art. 26 requires threat-led penetration testing (TLPT) for designated significant financial entities at least every 3 years
+
+92. What did the FireEye red team tool theft (December 2020) teach incident responders?
+    • Red team tools should never be documented
+    • Countermeasures should be kept private to avoid helping attackers
+    √ Red team infrastructure is a target too; protect it, assume stolen tools will be used and share detections fast
+    • Only commercial red team tools are at risk
+
+93. Which collaboration model is best for fast, technique-by-technique detection engineering?
+    • Covert red team
+    • Tabletop exercise
+    √ Open purple exercise
+    • Hybrid with covert phase only
+
+94. What role does threat intelligence play between red and blue teams?
+    • It decides whether the exercise is covert or open
+    √ It provides an adversary profile with TTP constraints for the red team, and the same profile drives blue detections and hunts
+    • It approves the scope on behalf of leadership
+    • It referees the exercise and can stop it
+
+95. Why does red team analysis benefit from a diverse group?
+    • Diverse groups are faster at running exploits
+    √ It counters mirror-imaging and groupthink, because similar biases lead to the same blind spots
+    • Regulators require diverse red teams
+    • It guarantees the adversary's tools are used correctly
+
+96. In the root-cause chain for forged Kerberos tickets, which is the PROCESS cause?
+    • The krbtgt password was unchanged for over a decade
+    • Monitoring did not catch forged-ticket use
+    • The domain controller was compromised
+    √ No owner or schedule for privileged credential rotation
+
+97. How should findings be prioritised?
+    • By CVSS score alone
+    • By the order in which the red team found them
+    • By the cost of the fix only
+    √ By combining severity score (e.g., CVSS), threat relevance and business impact, with red team evidence raising likelihood
+
+98. Which metric best shows that an organisation is actually learning?
+    √ The number of repeat findings (the same gap seen again)
+    • Number of tickets closed
+    • Number of tools purchased
+    • Number of exercises held
+
+99. Which statement about NIST SP 800-61 Rev. 3 is correct?
+    √ It was published in April 2025, supersedes Rev. 2 and integrates incident response into cybersecurity risk management using CSF 2.0
+    • It was published in 2012 and introduced the Govern function
+    • It replaces CSF 2.0
+    • It is a standalone technical guide to pen testing
+
+100. Which severity level fits 'compromised privileged account, malware on several hosts' in the sample severity matrix?
+    • SEV 1 (Critical): respond immediately 24/7; notify executives
+    √ SEV 2 (High): respond within 1 hour; notify IR manager, CISO and system owners
+    • SEV 3 (Medium): respond within 4 hours; notify team lead
+    • SEV 4 (Low): next business day; logged by SOC
+
+101. In ITIL 4, where are red team findings logged and their root causes handled?
+    • Incident management
+    • Service request management
+    √ Problem management
+    • Change enablement only
+
+102. Which NIST SP 800-53 Rev. 5 control is the red team exercise enhancement?
+    • IR-3 Incident Response Testing
+    √ CA-8(2) Red Team Exercises
+    • IR-4 Incident Handling
+    • CA-8 Penetration Testing (base control)
+
+103. Buying cyber insurance is which risk treatment option?
+    √ Transfer / share
+    • Avoid
+    • Mitigate
+    • Accept
+
+104. In the Three Lines Model, which line provides independent assurance to the governing body?
+    √ Third line: internal audit
+    • First line: management, IT ops and SOC
+    • Second line: risk, security and compliance
+    • The red team
+
+105. An auditor asks 'Is the IR plan tested (NIST IR-3)?'. Which evidence best answers this?
+    • The signed IR plan and its version history
+    • A risk register with signed acceptances
+    • An MTTD dashboard
+    √ Exercise schedule plus tabletop and red team reports
+
+106. Which statement matches NIST's definition of digital forensics?
+    • Collecting logs in a SIEM to satisfy compliance reports
+    √ Applying science to identify, collect, examine and analyse data while preserving integrity and maintaining a strict chain of custody
+    • Using EDR to remove malware and restore endpoints
+    • Reconstructing an attack mainly through interviews with staff
+
+107. Before decrypting TLS traffic as part of an investigation, what does the lecture advise?
+    • Get only IT management approval; legal review comes after prosecution
+    √ Involve legal counsel early, because evidence may reach a regulator, insurer or court and privacy rules apply
+    • Decrypt first and decide about legality when writing the report
+    • Ask the SOC lead to sign off because TLS is a technical issue
+
+108. Which CSF 2.0 outcome says that investigative actions are recorded and the integrity and provenance of the records are preserved?
+    • RS.AN-03
+    • RS.AN-08
+    √ RS.AN-06
+    • RS.CO-02
+
+109. What is the correct relationship between alerting and investigation?
+    • An alert is the conclusion of an investigation
+    √ An alert is the start of an investigation, not the end; the first question is what else must be collected around it
+    • Investigation reduces data to a single indicator, alerting expands it
+    • Alerting begins only after eradication
+
+110. Which of the investigation's six questions deals with remaining persistence, backdoors and still-valid stolen credentials?
+    • What was taken or changed?
+    • When did it start?
+    • What is affected?
+    √ Are they still here?
+
+111. According to IBM's Cost of a Data Breach 2026, how do breaches with a lifecycle over 200 days compare with those contained in under 200 days?
+    • About $4.32M versus $5.65M on average
+    • About $4.99M for both
+    • About $5.65M versus $4.99M on average
+    √ About $5.65M versus $4.32M on average
+
+112. What is dwell time?
+    √ How long an attacker stays inside a network before the victim discovers them
+    • The time between detection and containment
+    • The time needed to restore systems after an incident
+    • The time between an alert and the ticket being opened
+
+113. Which item is NOT typically collected during live response?
+    • Common persistence mechanisms
+    • Installed applications and their versions
+    √ A bit-for-bit copy of the disk's unallocated space
+    • Configuration information and system state
+
+114. What happened to early script-based live-response collectors such as Kansa, OSXCollector and THOR?
+    • They became the standard for manual collection on every host
+    • They were replaced by Redline
+    √ They have largely been absorbed into EDR platforms, which automate collection at scale
+    • They are now used only for memory analysis
+
+115. What is the recommended approach to memory analysis?
+    • Analyse memory on the live host and skip imaging
+    • Collect only processes with network connections
+    √ Collect the full memory image first, then analyse it and apply intelligence (YARA signatures, scripts)
+    • Run YARA on the disk image instead of on memory
+
+116. Which is NOT a typical memory finding?
+    √ Deleted files recovered from unallocated disk space
+    • Code injected into legitimate processes
+    • Open network connections to C2
+    • Decryption keys and credentials
+
+117. What is the main advantage of disk analysis, and what is its main modern challenge?
+    √ Disk is less volatile and more stateful; full-disk encryption is now the default
+    • Disk is the most volatile source; TLS everywhere
+    • Disk shows only live state; lack of write-blockers
+    • Disk is the fastest source; lack of hashing tools
+
+118. What does the book call peeling through file-system layers to rebuild files from raw bytes?
+    • Memory carving
+    • Timeline stitching
+    • Data staging
+    √ File carving
+
+119. What is a limitation of signature-based network analysis (Snort, Suricata)?
+    • It cannot be used in real time
+    • It stores every packet, which is expensive
+    √ It only finds what you already know, and rules must be created, tuned and removed
+    • It cannot generate alerts
+
+120. What is a limitation of full content (packet) capture?
+    • It cannot be re-analysed later
+    • It records metadata only
+    √ Huge storage needs, most traffic is TLS-encrypted, and there are privacy and legal issues
+    • It cannot see port numbers
+
+121. Which flow-hunting approach does the lecture recommend?
+    • Analyse only the top talkers
+    • Ignore weekend traffic as it is always backup
+    • Exclude rare hosts as false positives
+    √ Look at top talkers, bottom talkers, rare hosts and newly observed domains
+
+122. Which of these is NOT a Snort rule action?
+    • reject
+    • pass
+    √ quarantine
+    • sdrop
+
+123. In the Snort rule shown in the lecture, what does the 'pcre' option contain?
+    • The protocol and ports
+    • A link to information about the threat
+    √ A regular-expression pattern to match
+    • The alert name shown in logs
+
+124. Which statement about EDR products is correct?
+    • All EDRs provide identical coverage on all operating systems
+    • All EDRs forward every log to the SIEM by default
+    • EDR is 'set and forget' once purchased
+    √ Each is stronger in some areas, e.g., better on Windows than on macOS or Linux, and some keep logs locally while others ship them to the SIEM
+
+125. Which tools help a malware sandbox simulate network services?
+    √ INetSim and FakeNet-NG
+    • Kansa and THOR
+    • Zeek and SiLK
+    • Plaso and Timesketch
+
+126. Why use fuzzy hashes such as SSDeep in addition to SHA-256?
+    • Fuzzy hashes are faster to compute
+    • VirusTotal accepts only fuzzy hashes
+    • Fuzzy hashes can unpack packed malware
+    √ A small edit changes SHA-256 completely, but a fuzzy hash stays similar, which links variants
+
+127. What does the YARA condition '$mz at 0 and $fake' mean in the lecture's example?
+    • The file contains 4D 5A anywhere and the string is optional
+    • The file is exactly 0 bytes and contains the string
+    • The file has the string at offset 0 and 4D 5A at the end
+    √ The file starts with the bytes 4D 5A and also contains the string rund1l32.exe
+
+128. What is a homoglyph, as in the string 'rund1l32.exe'?
+    • A base64-encoded variant of a file name
+    • A packed copy of a Windows library
+    √ A look-alike character (digit 1 for letter l) used to imitate a legitimate name such as rundll32.exe
+    • A deliberate typo that disables the rule
+
+129. Which description fits the textbook definition of an indicator of compromise (IOC)?
+    • A confirmed list of every system the attacker touched
+    √ A description of technical characteristics that identify a known threat, an attacker's methodology, or other evidence of compromise
+    • A rule that automatically blocks an IP address
+    • A report summarising an incident for executives
+
+130. What is the difference between attack surface and attack vector?
+    • Attack surface = the route used; attack vector = all possible entry points
+    • Attack surface = the root cause; attack vector = the malware
+    √ Attack surface = all possible entry points; attack vector = the route actually used
+    • They are synonyms
+
+131. Which vendor/framework term corresponds to the 'initial infection vector'?
+    √ Mandiant
+    • Verizon (which uses 'initial access vector')
+    • ATT&CK (tactic TA0001 Initial Access)
+    • NIST glossary
+
+132. Which pairing of ATT&CK technique ID and name is correct?
+    • T1195 – Valid accounts
+    • T1199 – Spear phishing
+    • T1078 – Service exploitation
+    √ T1189 – Watering hole (strategic web compromise)
+
+133. Where should you look to prove that an internet-facing application was exploited?
+    • Email gateway and message trace
+    • Proxy and DNS logs for visits to a compromised site
+    √ Web server, WAF and application logs, plus new files in web directories (web shells)
+    • Third-party remote-support logs
+
+134. Which evidence best supports 'valid accounts' as the initial access vector?
+    • An Office application spawning a script engine
+    • Signed but tampered software updates
+    • Large outbound transfers to a new domain
+    √ VPN or identity provider logs showing logins from new countries, odd hours, concurrent sessions or new MFA devices
+
+135. A watering-hole compromise is best proven with which evidence?
+    • Email message trace for a malicious attachment
+    • Web-root file changes on your own server
+    √ Proxy and DNS logs and browser history showing visits to the compromised site during its known compromise window
+    • Vendor accounts acting outside normal hours
+
+136. Which kill chain phase is the first where indicators are guaranteed (e.g., headers, sender IP)?
+    • Reconnaissance
+    √ Delivery
+    • Weaponization
+    • Targeting
+
+137. Which is the authors' version of the kill chain, in order?
+    • Reconnaissance, Targeting, Weaponization, Delivery, Installation, Exploitation, C2, Actions
+    • Targeting, Weaponization, Reconnaissance, Delivery, Exploitation, Installation, C2, Actions
+    • Reconnaissance, Weaponization, Delivery, Exploitation, Installation, C2, Actions on Objective
+    √ Targeting, Reconnaissance, Weaponization, Delivery, Exploitation, Installation, C2, Actions on Objective
+
+138. Which Windows event is generated when a new process is created, and what must be enabled to make it more useful?
+    √ 4688, with command-line auditing enabled
+    • 4697, with service auditing enabled
+    • 4648, with explicit-credential logging
+    • 1102, with log forwarding enabled
+
+139. What does Windows event 4672 indicate?
+    √ Special privileges assigned to a new logon (administrator-level session)
+    • Logon attempted with explicit credentials
+    • A scheduled task was created
+    • The audit log was cleared
+
+140. What do Sysmon events 1, 3 and 22 record?
+    √ Process creation, network connection and DNS query
+    • Service installation, account creation and log clearing
+    • Logon, logoff and privilege use
+    • File creation, registry change and driver load
+
+141. Which are the logon types commonly cited for 4624?
+    • Type 2 RDP, type 3 interactive, type 10 network
+    • Type 3 RDP, type 10 interactive, type 2 service
+    • Type 2 network, type 3 service, type 10 interactive
+    √ Type 2 interactive, type 3 network, type 10 RDP
+
+142. Which are 'anchors' in step 4 of building the attack timeline?
+    • Timestamps converted to UTC
+    √ Items from the first malicious event: same host, account, IP, hash or file name
+    • Kill-chain labels
+    • The final report's executive summary
+
+143. For malware spreading with the EternalBlue exploit, how does the lecture suggest scoping?
+    • Search only for the malware's file hash
+    • Check only for failed logons on domain controllers
+    √ Search for connections on common SMB ports across the environment
+    • Search for DNS queries to new domains
+
+144. An analyst starts with a news story about a campaign. Which pivot start is this, and what is the caution?
+    √ Media-centric; validate before relying on it
+    • Actor-centric; it is always reliable
+    • Asset-centric; it requires confirmed adversary activity
+    • Capability-centric; it starts from malware samples
+
+145. Which log source category includes AWS CloudTrail and the Microsoft 365 Unified Audit Log?
+    • Application
+    √ Cloud and SaaS
+    • Identity
+    • Endpoint
+
+146. Which functions describe a SIEM / log platform in the lecture?
+    √ Collect, normalise, search and correlate
+    • Image, hash, carve and report
+    • Detect, quarantine, rebuild and verify
+    • Scan, patch, retest and close
+
+147. What does the Sigma rule 'Office Application Spawning PowerShell' detect?
+    • powershell.exe launching WINWORD.EXE
+    • Any process creating a scheduled task
+    √ WINWORD.EXE or EXCEL.EXE as the parent of powershell.exe
+    • Outlook connecting to a new domain
+
+148. How does the lecture recommend testing a hunting hypothesis?
+    • Directly on all production logs
+    • Only after the SOC approves the rule
+    √ First on one known-good host or one day of proxy logs; too many hits means refine the lead
+    • By waiting for an alert
+
+149. In the lecture's ACH matrix, which hypothesis is removed and why?
+    • H1 (targeted phishing), because it is consistent with all evidence
+    √ H4 (admin activity), because it has no supporting evidence
+    • H2 (commodity malware), because the beacon is consistent
+    • H3 (insider), because SMB access was only to FS01
+
+150. Which example illustrates availability bias?
+    • Assuming a phishing email was just a credential lure and not examining it
+    • Judging every clue against 'we think it was Russia'
+    • Accepting an attribution because many media outlets repeat it
+    √ Giving excessive weight to a familiar or vivid past incident ('I know a guy')
+
+151. What did the Storm-0558 actor use to access mail in about 25 organisations?
+    • A zero-day in Exchange Online
+    • Credentials stolen by infostealers
+    √ A stolen Microsoft signing key used to forge authentication tokens
+    • A trojanized update
+
+152. What were the Equifax attackers' activities over 76 days?
+    √ About 9,000 queries against 51 databases, taking data out in small pieces
+    • About 51 queries against 9,000 databases
+    • A single large transfer of 4.2 GB
+    • A ransomware encryption of 51 databases
+
+153. Which feature does the US federal breach definition (OMB M-17-12) include that matters for investigators?
+    √ Cases where someone 'accesses or potentially accesses' PII
+    • Only confirmed exfiltration of PII
+    • Only malicious insiders
+    • Only breaches reported to a regulator
+
+154. Which example is an incident but not a data breach?
+    √ A DDoS attack that touches no data
+    • Ransomware encrypting a patient database
+    • Customer records exfiltrated from a file-transfer server
+    • An attacker changing bank details in payroll records
+
+155. An attacker changes bank-account details in payroll records. Which breach type is this?
+    • Confidentiality breach
+    • Availability breach
+    • Not a breach
+    √ Integrity breach
+
+156. Which signs may indicate data has left the building?
+    • A reduced number of logon events
+    √ Staging archives on an internal server, external reflections (dark-web offers) and bulk database or mailbox access
+    • A drop in outbound DNS volume
+    • Fewer API keys reading cloud storage
+
+157. What is the correct order of the first and last steps when estimating breach magnitude?
+    √ First: identify data stores in scope; last: count and validate (map records to people, de-duplicate, update)
+    • First: count records; last: classify the data
+    • First: classify the data; last: identify data stores
+    • First: quantify movement; last: review access evidence
+
+158. If logs cannot show what was accessed, what may you have to do about the data?
+    • Treat it as safe
+    • Delete the records
+    √ Treat it as potentially accessed, deciding with legal counsel
+    • Ignore it until the attacker is identified
+
+159. Which regime requires notifying affected individuals no later than 60 days after discovery, as cited in the lecture?
+    • GDPR Art. 33
+    • GDPR Art. 34
+    • NIS2 final report
+    √ US HIPAA Breach Notification Rule
+
+160. In the Snowflake case, what did Mandiant give customers to check for compromise?
+    • A patch for the Snowflake platform
+    √ Indicators and queries to check their own login and query history for the actor
+    • A list of stolen records
+    • A rebuilt tenant
+
+161. What is the correct sequence of the investigation workflow summary?
+    √ Preserve and collect, examine, find the vector, trace the pathway, correlate, assess breach, report
+    • Examine, preserve, correlate, find the vector, trace, report, assess breach
+    • Find the vector, preserve, examine, report, trace, correlate, assess
+    • Report, collect, examine, trace, correlate, assess, find the vector
+
+162. Which FIRST CSIRT Services Framework function area is referenced for incident coordination in the lecture?
+    √ Information security incident coordination (§6.5)
+    • Information security incident analysis (§6.2)
+    • Vulnerability management
+    • Situational awareness
+
+163. Which is NOT one of the coordination functions listed under FIRST CSIRT Framework §6.5?
+    • Notification distribution
+    √ Malware reverse engineering
+    • Activities coordination
+    • Media communication
+
+164. What is a 'stakeholder' in incident response?
+    • Only the executives who approve the budget
+    • Only external regulators
+    √ Anyone who must act on, decide about, or be informed of the incident
+    • Only the members of the IR team
+
+165. What is an out-of-band channel?
+    • An encrypted tunnel inside the corporate network
+    √ A communication path outside systems the attacker may control
+    • A public social media account
+    • A backup copy of the corporate email server
+
+166. What is a holding statement?
+    √ A short pre-approved first public statement used while facts are confirmed
+    • A legal hold on deleting evidence
+    • A final report to the regulator
+    • An internal statement naming the attacker
+
+167. For critical information infrastructure in Azerbaijan, what must be kept current in the CII Registry regarding communication?
+    • The full list of IOCs
+    • A copy of every incident report
+    • The list of customers affected
+    √ The people performing incident duties and their contact details
+
+168. Which role owns the response, sets priorities and approves actions and messages?
+    • Technical lead
+    • Scribe / coordinator
+    • Management sponsor
+    √ Incident lead
+
+169. Which role makes business decisions such as downtime, budget and disclosure?
+    • Communications liaison
+    • Legal / compliance
+    • Scribe
+    √ Management sponsor
+
+170. What should the shared record (single source of truth) contain?
+    √ Leads and outcomes, kill chain indicators and TTPs, compromised hosts, actions on objective, response actions and follow-up leads
+    • Only the final list of IOCs
+    • Only the timeline for executives
+    • Only emails exchanged with the regulator
+
+171. Which update rhythm is suggested for the response team during an active incident?
+    • One update per week
+    √ A short stand-up at each shift change and after major findings
+    • A daily press release
+    • Only when management asks
+
+172. In the SITREP template, what is the purpose of the 'Not yet known' section?
+    √ To list open questions and estimates, separating them from confirmed facts
+    • To list the attackers' identity
+    • To list decisions already taken
+    • To record the next update time
+
+173. What did the Midnight Blizzard case (Microsoft, January 2024) show?
+    √ Accounts of senior leadership and the cybersecurity and legal teams were accessed, so coordination mailboxes can be read by the attacker
+    • Only unused test accounts were accessed
+    • Customers' mailboxes were encrypted
+    • The attacker used a physical break-in
+
+174. Which rule belongs to the 'need-to-know, labels and code names' guidance?
+    • Use memorable, edgy code names to motivate the team
+    • Share drafts widely to get feedback
+    √ Use neutral code names and write only what evidence supports
+    • State estimates as facts to appear confident
+
+175. In the CBAR severity example, which description matches 'Medium'?
+    • One business process continues less effectively
+    • No business process can be performed
+    √ Several business processes cannot be performed; CISO and IT management are informed in addition
+    • A regulator report is required within 24 hours
+
+176. What is the design tip for escalation?
+    √ Define severity criteria in advance, so escalation is automatic, not a debate during the crisis
+    • Escalate everything to the CEO
+    • Decide severity at the end of the incident
+    • Let each analyst choose the level
+
+177. What is the best rule for writing to executives?
+    • Start with detailed technical indicators
+    √ Put a summary first and focus on decisions about money, operations and mission
+    • Provide the full 50-page report
+    • Avoid any storytelling
+
+178. Which is a 'Don't' for technical audiences?
+    √ Over-classify so that information cannot be acted on
+    • Give references so readers can trace each item to its source
+    • Attach YARA or Snort rules
+    • Provide a feedback channel
+
+179. Which is the 'strong' internal message in the lecture's comparison?
+    • A message in capital letters with probable attribution and 'more later'
+    • A message saying everything is down and the data is gone
+    √ A message with TLP, confirmed facts, what is not yet known, actions, a decision with a deadline and the next update time
+    • A message telling everyone to shut down all systems
+
+180. What should communications to all staff include?
+    • Technical details of the malware
+    √ What to do, where to report, what not to do and a warning about follow-on scams
+    • The attacker's identity
+    • Instructions to talk to journalists
+
+181. Which note-taking practice is recommended in case the matter reaches court?
+    • Record only conclusions
+    • Destroy handwritten notes after the report
+    • Mix hypotheses with facts to save time
+    √ Record facts, times with time zone and sources; separate fact from opinion; keep notes; involve legal early
+
+182. Which group is NOT listed among stakeholders outside the response team?
+    √ Attackers' negotiators
+    • Insurers
+    • CERTs and ISACs
+    • Investors / owners
+
+183. Which of the four rules of engagement says 'sharing beyond partners, law enforcement, ISACs or named people risks exposure'?
+    √ Know who you share with
+    • Get permission
+    • Share translatable intelligence
+    • Have a feedback method
+
+184. What is TLP:RED?
+    • Share within the recipient's organisation only
+    • Share within the community but not publicly
+    √ For the eyes and ears of individual recipients only, with no further disclosure
+    • No limits on disclosure
+
+185. Why should you assume that anything you share may leak?
+    • Only unencrypted email leaks
+    • Leaks happen only with public ISACs
+    √ Recipients' accounts get hacked, insiders leak, and even strong encryption does not stop a recipient forwarding
+    • TLP prevents all leaks
+
+186. What should you do before sending an IR product externally, according to the lecture?
+    √ Use professional language, avoid offensive code names and unfounded speculation, and consider asking the PR team for feedback
+    • Add jokes to keep the reader's attention
+    • Send it first to the media
+    • Include unverified attribution to help recipients
+
+187. What should you prepare so that outsiders can notify you of a problem?
+    • A press office hotline
+    • A list of attackers
+    • A public forum
+    √ A published reporting channel, such as a security contact or responsible-disclosure inbox
+
+188. Which information should a customer notification include?
+    • The technical root cause in detail
+    • The suspected attacker's name
+    • A promise that no further risk exists
+    √ Which data categories were affected and what was not affected if confirmed, likely consequences, what you are doing and what they should do
+
+189. What is expected from insurers' notification practice?
+    • Notify only after the investigation ends
+    • Never share cost details
+    • Notify only if a ransom is paid
+    √ Notify early (policies often require it) and keep evidence of costs: downtime, response time, external services
+
+190. Which contract-related requirement is mentioned for partners and suppliers?
+    • Contracts should forbid partners from reporting incidents
+    √ Contracts with third parties must include security conditions, and who notifies whom and how fast should be agreed in advance
+    • Contracts are not needed for connected partners
+    • Only banks need such conditions
+
+191. Why does the lecture list 'hacking back is illegal for private organisations' under law enforcement?
+    • Because law enforcement always pays ransoms
+    • Because private firms cannot hold evidence
+    • Because hacking back is encouraged with a permit
+    √ Because law enforcement has legal powers (seizures, arrests, international requests) that private organisations lack
+
+192. In the Hive takedown (2023), how did law enforcement help?
+    √ The FBI captured decryption keys and offered them to victims, preventing about $130 million in ransom payments
+    • The FBI paid the ransoms
+    • The FBI rebuilt victim networks
+    • The FBI published apologies
+
+193. In the Uber 2016 case, how were the hackers paid?
+    • $57 million in a wire transfer
+    √ $100,000 in bitcoin, disguised as a bug bounty, with NDAs
+    • Through an insurance claim
+    • In gift cards
+
+194. Which national CERT for state bodies is named in the lecture?
+    • CERT-EU
+    • US-CERT
+    √ CERT.gov.az
+    • FIRST.org
+
+195. Before sharing with CERTs, ISACs and peers, what should you do?
+    √ Agree rules of engagement with leadership and legal, label with TLP, share translatable indicators and state how recipients can give feedback
+    • Share everything first and agree later
+    • Share only with the media
+    • Remove TLP labels
+
+196. Which Azerbaijani law's Art. 20-1 requires CII subjects to send information on cyber threats, attacks and incidents to the competent authority?
+    • Law 'On Personal Data'
+    • Criminal Code
+    • CBAR Rule on Information Security Management in Banks
+    √ Law 'On information, informatization and protection of information'
+
+197. Which Criminal Code articles of Azerbaijan cover cybercrimes, according to the lecture's legal map?
+    • Arts. 20-1–20-4
+    √ Arts. 271–273-2
+    • Arts. 156–158
+    • Arts. 998–1000
+
+198. Which strategy sets the national direction for incident detection and CII security in Azerbaijan?
+    • Cybersecurity Strategy 2015–2020
+    • National Cloud Strategy 2025
+    • Digital Economy Law 2019
+    √ Information Security and Cybersecurity Strategy 2023–2027
+
+199. Which of these is a sector considered under the CII rules?
+    • Only banking
+    • Only government websites
+    • Only telecommunications
+    √ Energy, transport, telecommunications, water supply, health and financial markets
+
+200. What is a 'critical case' (kritik hal) in the CII rules?
+    • Any phishing email
+    • A planned penetration test
+    √ A cyber incident that stops a CII object beyond the allowed time or seriously breaches security requirements, causing significant harm
+    • Any alert of high severity
+
+201. What does §4.1.7.5 of the CII rules require?
+    • Incident reports within 5 working days
+    √ Incident information is sent in real time to the National Cyber Center (and the state-body cyber center)
+    • Quarterly incident summaries
+    • Annual reports only
+
+202. Which obligation derives from Art. 9.12 of the Law 'On Personal Data'?
+    • Notify the authority within 72 hours
+    √ Record collection, processing and protection operations in audit journals
+    • Delete data after one year
+    • Encrypt with a national algorithm
+
+203. What are the steps of the CBAR incident reporting flow?
+    • Categorise, delete logs, report, close
+    √ Detect and record, categorise (Low/Medium/High), report High to the Central Bank, sign and send via the special exchange system
+    • Report first, then detect
+    • Notify customers, then the board, then categorise
+
+204. According to CBAR, how should evidence-related system requirements look?
+    • Logs kept for 30 days and clocks unsynchronised
+    • Logs kept for five years and times in local zones
+    √ Systems synchronised to one time source and event logs kept for one year
+    • Logs kept only on endpoints
+
+205. Which fields appear in the 'General' section of a CBAR high-category incident report?
+    √ Name, description, time occurred, time detected, location, source of information and methods used
+    • Only the cost of the incident
+    • Only the names of the employees involved
+    • Only the vulnerability ID
+
+206. Why must the timeline provide both occurrence time and detection time?
+    • Only the detection time is needed
+    • Only the occurrence time is legal evidence
+    • They are always the same
+    √ The regulator report has separate fields for each
+
+207. Which deadline applies to the NIS2 final report?
+    √ One month
+    • 24 hours
+    • 72 hours
+    • 5 working days
+
+208. What is the purpose of a notification decision record?
+    • To replace the incident report
+    • To record which employee caused the incident
+    • To store evidence hashes
+    √ To document when the organisation became aware, what is confirmed and what is estimated, which rules apply, the risk to people, the decision and who decided
+
+209. Which PR principle says 'Silence lets rumours fill the gap'?
+    • Accurate
+    √ Fast
+    • Simple
+    • Empathetic
+
+210. Which line should NOT be in a holding statement?
+    • A time for the next update
+    • A contact point
+    • An acknowledgement that an incident occurred
+    √ A guess about the cause, the attacker or the scale of the incident
+
+211. Why is 'It was a very sophisticated attack' a poor public statement?
+    • It reveals technical jargon
+    • It names the attacker
+    • It admits liability
+    √ It sounds like an excuse if the cause was basic; describe what you are doing to fix it instead
+
+212. What lesson does the Equifax 2017 domain issue teach?
+    • Use a separate domain for each breach
+    √ Use your known domain so people can tell real messages from phishing
+    • Avoid websites during breaches
+    • Use only social media
+
+213. Which action belongs to the post-incident communication review?
+    • Delete all incident emails
+    √ Reclassify TLP:RED details to AMBER or GREEN where possible, collect feedback and update contact lists, templates and approval steps
+    • Raise TLP levels on everything
+    • Stop communicating with partners
+
+214. According to the readiness checklist, what should be true about plans?
+    • Plans are written after the first incident
+    • Plans are kept by IT only
+    • Plans are tested only by auditors
+    √ Incident-response and communications plans exist, are approved and are practised (supplementary)
+
+215. Which statement distinguishes remediation from recovery?
+    • Remediation restores systems; recovery removes the attacker
+    • Both mean restoring from backup
+    • Remediation is only about patching; recovery is only about training
+    √ Remediation removes the attacker and fixes the weakness; recovery returns to a non-incident state
+
+216. What is 'integrity verification' in the key terms?
+    • Checking that backups exist
+    • Verifying staff training records
+    √ Proving a restored system is unchanged and clean
+    • Confirming regulatory reports were sent
+
+217. Which CSF 2.0 outcome requires backups to be verified before use?
+    • RC.RP-06
+    √ RC.RP-03
+    • PR.PS-02
+    • ID.IM-03
+
+218. Which of these is a condition to start recovery?
+    • The press statement is published
+    • All backups have been deleted
+    √ Monitoring for the attacker's indicators is in place and system owners know the plan and order
+    • The regulator has approved the plan
+
+219. Why can missing a single compromised machine be worse than doing nothing?
+    √ It gives a false sense of security while the attacker still has a foothold
+    • It causes legal liability
+    • It makes restores take longer
+    • It increases the cost of cyber insurance
+
+220. In the illustrative priority table, which system has the shortest RTO?
+    • Email and collaboration, 1 day
+    √ Identity (domain controllers, SSO) and payment/citizen-facing services, both 4 hours
+    • Internal reporting, 3 days
+    • Archive / wiki, 5 days
+
+221. Where should real RTO and RPO values come from?
+    √ Your own business impact analysis, agreed with system owners before an incident
+    • A regulator's template
+    • The vendor's marketing sheet
+    • The attacker's timeline
+
+222. In the typical restoration order, what comes immediately after identity?
+    • Business apps
+    • Users
+    √ Network and security (firewalls, logging, EDR, monitoring)
+    • Core services such as DNS and DHCP
+
+223. When may replacing hardware be necessary rather than just rebuilding?
+    • Whenever ransomware is found
+    √ When a firmware-level compromise (e.g., BIOS rootkit) is suspected
+    • When antivirus finds a trojan
+    • When a password was stolen
+
+224. What is wrong with 'reinstalling' over an existing disk compared with 'reformatting'?
+    • It always deletes user data
+    √ Reinstalling can leave malware folders untouched
+    • It takes longer
+    • It voids the licence
+
+225. What does the lecture advise about the restore point?
+    √ Use the investigation timeline to restore from before the first attacker activity
+    • Always use the newest backup
+    • Use the oldest backup available
+    • Use a backup taken during the incident to preserve evidence
+
+226. Why can an old backup also be risky even if it predates the compromise?
+    √ It brings back old vulnerabilities and old passwords
+    • It is always corrupted
+    • It cannot be hashed
+    • It lacks encryption
+
+227. Which statement matches the CBAR rule on backups (§10.5)?
+    √ Daily, weekly, monthly and yearly backups; confidential backups encrypted; test restores at least once a year with documented results
+    • Only weekly backups are required
+    • Backups need not be encrypted
+    • Restore tests are optional
+
+228. After a compromise, which credentials and secrets should be reset?
+    • Only the administrator's password
+    √ Impacted user and service accounts, shared passwords, certificates, API keys and tokens, and open sessions
+    • Only passwords that appear in logs
+    • Only VPN certificates
+
+229. What is the trade-off of a 'scorched earth' approach to credentials?
+    • It is free and always recommended
+    √ It covers unknown unknowns but costs effort, so decide with risk management and system owners
+    • It only works for cloud accounts
+    • It is illegal
+
+230. Which area of the verification checklist asks 'Does the system match its approved baseline / golden image?'
+    • Persistence
+    • Accounts
+    √ Configuration
+    • Visibility
+
+231. Which verification technique alerts on file changes?
+    • Vulnerability scanning
+    • IOC sweep
+    • Owner testing
+    √ File integrity monitoring (comparison of hashes with known-good values)
+
+232. What does 'living off the land' mean?
+    • Attackers use only custom malware
+    • Attackers physically enter facilities
+    √ Attackers use built-in tools such as PowerShell, WMI, scheduled tasks and remote desktop
+    • Attackers operate only on Linux servers
+
+233. Which ATT&CK technique is cited for persistence through scheduled tasks?
+    • T1090 Proxy
+    • T1003 Credential Dumping
+    • T1078 Valid Accounts
+    √ T1053 Scheduled Task/Job
+
+234. What should be monitored closely after recovery?
+    √ Incident indicators, logins by reset accounts, new accounts or admin rights, beaconing and access to the data the attacker wanted
+    • Only the backup system
+    • Only user complaints
+    • Only firewall CPU use
+
+235. Which of these is an example criterion for ending recovery?
+    • The attacker's identity is known
+    • The press statement is published
+    • A new firewall is purchased
+    √ Vector closed, confirmed by a patch or configuration change plus a scan or test
+
+236. In the lecture's 'Fix the root cause' slide, what is the action for 'Actions on objective'?
+    • Remove everything installed
+    • Block the vulnerable port
+    √ Invalidate what was stolen: certificates, cards, credentials, code
+    • Retrain the user
+
+237. According to Verizon DBIR 2026, what is the median time to fully remediate vulnerabilities, and how many critical KEV entries were fully fixed in 2025?
+    • 26 days; 43%
+    √ 43 days; 26%
+    • 14 days; 62%
+    • 122 days; 31%
+
+238. What should you do when no patch is available for an exploited vulnerability?
+    • Ignore it
+    • Disable logging
+    √ Isolate the system, restrict access and monitor closely until a fix exists
+    • Wait for the next audit
+
+239. What does 'Deny' mean in remediation?
+    • Deny the incident to the public
+    √ Remove credential-based access, backdoors and implants, and restrict lateral movement
+    • Deny access for all users
+    • Deny backup access
+
+240. Why is testing the monitoring-lifecycle step that is most often skipped risky?
+    √ Untested rules may be too specific or too generic
+    • Untested rules are illegal
+    • Untested rules cannot be deployed
+    • Untested rules always cost more
+
+241. What is a 'hot wash'?
+    • A forensic cleaning procedure
+    √ Another name for the lessons-learned review (after-action report, retrospective)
+    • A malware sandbox
+    • A type of penetration test
+
+242. Which question belongs to the Recovery row of the starter-question table?
+    • Which telemetry would have found it faster?
+    • How could we have avoided the incident?
+    • Did we wait too long to hold this review?
+    √ What slowed recovery (focus on communication), and what did recovery tell us about the adversary?
+
+243. Why should the lessons-learned focus be on process rather than blame?
+    • It saves time
+    • It is required by CSF
+    √ People tell the truth only when they are not afraid of being punished
+    • It reduces insurance costs
+
+244. What belongs in the 'Metrics' section of an after-action report?
+    • Employees' performance ratings
+    • The attacker's profile
+    • Marketing coverage
+    √ Time to detect, contain and recover; scope; cost
+
+245. According to CBAR §14.3, how must experience from analysing incidents be used?
+    • To discipline staff
+    • To publish to customers
+    √ To reduce their future likelihood and impact
+    • To archive for seven years
+
+246. Which statistic from the Verizon DBIR 2026 links to training?
+    • 31% began with vulnerability exploitation
+    • 48% involved a third party
+    √ 62% of breaches involved the human element
+    • 26% of critical KEV entries fixed
+
+247. Which of the five elements of preparation is described as 'You can't find what you can't see'?
+    • Attack surface mapping
+    √ Telemetry and visibility
+    • Hardening
+    • Practice
+
+248. Which are examples of administrative preventive controls?
+    √ Access policy and approval process
+    • MFA and firewall rules
+    • Locked server room and badges
+    • SIEM alerts
+
+249. Which are examples of physical detective controls?
+    • Log reviews and access reviews
+    • SIEM alerts and EDR
+    • Restore from backup
+    √ CCTV and alarm sensors
+
+250. Why do layers (defense in depth) help?
+    • Layers replace the need for monitoring
+    • Layers make audits unnecessary
+    √ No single control is perfect, each layer can break a different kill-chain stage, and layers buy time to detect and respond
+    • Layers reduce the number of alerts to zero
+
+251. Which framework description is correct?
+    • NIST SP 800-53: 6 functions
+    • ISO/IEC 27001: certification standard with 18 controls
+    • NIST CSF 2.0: 20 families
+    √ CIS Controls v8.1: 18 prioritised controls, with Implementation Group 1 as essential cyber hygiene
+
+252. Which MFA type has the main weakness 'MFA fatigue'?
+    • SMS code
+    √ Push notification (approve/deny)
+    • FIDO2 key
+    • Smart card
+
+253. Where should MFA be prioritised, according to the lecture?
+    • Printers
+    • Public brochure website
+    √ Remote access, email, admin accounts and cloud consoles
+    • Test environments only
+
+254. What distinguishes a segmented from a flat network?
+    • Segmented networks have no firewalls
+    • Flat networks have more zones
+    √ Firewalls control traffic between zones, whereas in a flat network everything can reach everything
+    • Segmentation only applies to the cloud
+
+255. Which are principles of least privilege?
+    √ Only the access needed, default deny, applied to people, service accounts and applications, with separation of duties
+    • Admin rights for all developers
+    • Default allow with exceptions
+    • Shared admin accounts
+
+256. Which measure protects privileged accounts?
+    • A single shared admin account
+    • Permanent admin rights
+    • Disabling logging to reduce noise
+    √ Separate admin accounts, just-in-time access, phishing-resistant MFA, logging and review, and fewer admins
+
+257. What should happen to a leaver's accounts?
+    • Disabled after 30 days
+    • Kept for reference
+    • Transferred to a colleague
+    √ All accounts are disabled immediately
+
+258. Which statement is a principle of zero trust?
+    • Trust devices on the corporate LAN
+    √ Verify every request using identity, device health and context, and assume breach
+    • Buy one product to be zero trust
+    • Verify only at login
+
+259. Which statistic about the human element does the lecture mention for mobile social engineering?
+    • Mobile devices are immune
+    • Email phishing is the only vector
+    • SMS is never used by attackers
+    √ Mobile social engineering works better than email phishing
+
+260. Which is an example of a reporting culture?
+    • People hide mistakes
+    • Security is seen as police
+    √ People report fast, even their own mistakes, and security is seen as a partner
+    • Training feels like a trap
+
+261. Which training requirement applies to banks under the CBAR rule?
+    • Annual training for executives only
+    • Training every five years
+    • Training for IT staff only
+    √ Awareness for employees, contractors and customers at least twice a year, with a programme approved by the Supervisory Board
+
+262. What was created by Presidential Decree of 2 June 2026 in Azerbaijan?
+    • The State Security Service
+    √ The National Cybersecurity Agency, under the Ministry of Digital Development and Transport
+    • The Central Bank cyber unit
+    • CERT.gov.az
+
+263. What is the typical frequency for a vulnerability scan?
+    • Every three years
+    • Only before audits
+    • Once at go-live
+    √ Weekly to monthly, and after changes
+
+264. What is the purpose of a configuration review?
+    • Humans try to exploit weaknesses
+    √ Compare settings with secure baselines
+    • Emulate a real adversary
+    • Check compliance with regulations
+
+265. Which problem do realistic red teams solve?
+    • Red teams are too slow
+    √ Red teams act like themselves, so blue learns to catch the simulated adversary rather than real ones
+    • Blue teams are too small
+    • Red teams use too few tools
+
+266. In Azerbaijan, how often must CII perform a continuity/recovery test?
+    • Every five years
+    √ At least yearly, with results in the Registry
+    • Monthly
+    • Only after incidents
+
+267. Which sequence represents closing the loop from findings to fixes?
+    • Finding, fix, owner, rating, close
+    • Rating, retest, finding, fix, owner
+    • Finding, close, retest, fix, rating
+    √ Finding, risk rating, owner and deadline, fix, retest
+
+268. Which team consists of defenders such as intrusion detection, incident response, CTI, reverse engineers and sysadmins?
+    √ Blue team
+    • Red team
+    • Purple team
+    • White team
+
+269. Which statement describes the purple team best?
+    • A permanent third team of regulators
+    √ More a process than people: red and blue share findings and shorten feedback loops
+    • A team of real attackers
+    • A neutral referee group
+
+270. Why does the lecture say 'Red teamers are blue teamers in disguise'?
+    • They are employed by the blue team
+    • They use the same tools as the blue team
+    √ Their goal is not to 'pop shells' but to help the organisation understand its detection and response
+    • They never attack real systems
+
+271. In the testing spectrum, which activity has 'None' stealth and the blue team side by side?
+    • Red team exercise
+    • Penetration test
+    • Vulnerability scan
+    √ Purple team exercise
+
+272. What is the main question of a tabletop exercise?
+    √ Do our people and plans work?
+    • Which known weaknesses exist?
+    • Can a realistic adversary reach its objective unnoticed?
+    • Do we detect technique X?
+
+273. Which of these is NOT listed as a reason why red team exercises matter?
+    • They let teams practise before the real thing
+    • They validate detection
+    √ They replace the need for a blue team
+    • They provide evidence for risk and budget decisions
+
+274. Which problem arises when red teams use their own favourite tools?
+    • The exercise becomes illegal
+    √ Blue learns to catch that simulated attacker, not the real adversaries the organisation faces
+    • The exercise takes too long
+    • Logs become unreadable
+
+275. Which background is described as 'know real tradecraft, but often can't disclose it'?
+    • Application security analysts
+    • Vulnerability analysts
+    √ Former offensive engineers
+    • Penetration testers
+
+276. What is the solution proposed for threat-informed red teaming?
+    • Give the red team access to blue team's alerts
+    √ Share adversary profiles from threat intelligence so the red team adjusts TTPs, tools and even infrastructure
+    • Run the red team without scope
+    • Use only automated tools
+
+277. Which phase of a red team engagement comes immediately after 'Threat intelligence'?
+    • Reporting
+    • Scope and RoE
+    • Remediate and retest
+    √ Execution
+
+278. What does the 'Out of bounds' element in the Rules of Engagement typically list?
+    • The names of the red team members
+    √ Production-breaking actions, third parties, personal data and DoS
+    • The tools to be used
+    • The test report format
+
+279. Who are 'trusted agents' in a covert red team exercise?
+    √ A few insiders who know about the test, working under white team control
+    • The red team members
+    • All SOC analysts
+    • External regulators
+
+280. How does ATT&CK help measure progress between exercises?
+    √ The same technique IDs are tracked as detected, partly detected or missed in the next exercise
+    • It scores each analyst
+    • It replaces the report
+    • It lists the team's budget
+
+281. In the CISA 2022 red team assessment (AA23-059A), how many phishing targets engaged and how long was the testing?
+    • 7 of 2 targets; 13 months
+    • 5 of 10 targets; 1 month
+    • All targets; 6 months
+    √ 2 of 7 targets engaged; 3 months of testing
+
+282. Which control stopped the red team at one sensitive system in the CISA 2022 assessment?
+    • An EDR alert
+    • A firewall rule
+    • A SOC analyst
+    √ An MFA prompt
+
+283. Which weakness was found in the CISA 2024 assessment (AA24-326A) concerning legacy systems?
+    √ Legacy hosts without EDR let the red team persist for months
+    • Legacy hosts were fully patched
+    • Legacy hosts had no network connectivity
+    • Legacy hosts were monitored by two EDRs
+
+284. What business risk decision contributed to the CISA 2024 compromise?
+    • Leadership bought too many tools
+    • Leadership banned red teams
+    √ Leadership underestimated a known vulnerability, and the WAF ran only in monitoring mode
+    • Leadership disabled EDR
+
+285. Which regulation requires threat-led penetration testing for significant financial entities in the EU?
+    • GDPR Art. 33
+    • NIS2 Art. 23
+    • SEC Form 8-K
+    √ DORA (Regulation 2022/2554), Art. 26
+
+286. Which three phases does TIBER-EU define?
+    • Scoping, attack, report
+    √ Preparation, testing, closure
+    • Plan, do, check
+    • Detect, respond, recover
+
+287. Which NIST SP 800-53 control covers incident response testing?
+    √ IR-3
+    • IR-4
+    • CA-8
+    • CA-8(2)
+
+288. What lesson about red team infrastructure does the FireEye theft teach?
+    √ It often has weaker monitoring than corporate systems and must be protected
+    • It does not need protection
+    • It is always air-gapped
+    • It is not valuable to attackers
+
+289. What characterises a covert red team collaboration model?
+    √ Only the white team and trusted agents know; it needs deconfliction and an emergency stop
+    • Everyone knows and works side by side
+    • It is a discussion-only session
+    • It reveals the test after the first alert
+
+290. What is a limitation of an open purple exercise?
+    • It cannot tune detections
+    • It needs no preparation
+    √ It is less realistic because analysts know an attack is coming
+    • It cannot involve red team
+
+291. In an exercise, who plans, referees, deconflicts and can stop the test?
+    • Purple facilitator
+    √ White team / control
+    • Threat intelligence
+    • Leadership / risk owners
+
+292. Which statement about MITRE D3FEND is correct?
+    • It catalogues attacker tools
+    • It replaces ATT&CK
+    √ It catalogues defensive countermeasures with tactics and techniques and was created with NSA funding
+    • It is a risk-scoring system
+
+293. How does red team analysis counter mirror-imaging?
+    • By assuming the adversary thinks like you
+    • By ignoring cultural factors
+    √ By taking the adversary persona and noticing where the adversary's mindset differs from your own
+    • By using only automated analysis
+
+294. Which section of a red team report contains step-by-step events with timestamps for log correlation?
+    • Executive summary
+    • Findings and risk rating
+    √ Attack narrative and timeline
+    • Recommendations
+
+295. In the finding-to-root-cause chain, which is the 'detection gap'?
+    √ Monitoring did not catch forged-ticket use
+    • No owner or schedule for credential rotation
+    • The krbtgt password was unchanged for over a decade
+    • Red team moved freely
+
+296. Which three inputs should be used to prioritise findings?
+    • Cost, speed and ease
+    • Age, size and vendor
+    √ Severity score (e.g., CVSS), threat relevance and business impact
+    • Owner, team and date
+
+297. What is the correct sequence when turning a missed technique into a detection?
+    • Deploy detection, hypothesis, test, retest
+    • Retest, deploy, hypothesis, test
+    • Test, deploy, hypothesis, retest
+    √ Hunting hypothesis, test on sample data, deploy detection, retest in the next exercise
+
+298. When should an organisation consider 'rearchitecting'?
+    • After every minor alert
+    √ When the same weakness appears in several exercises, legitimate accounts are abused unnoticed, or legacy systems cannot be patched
+    • Only when a regulator asks
+    • When the budget is large
+
+299. In the remediation tracker, which finding is flagged as 'Open (repeat finding!)'?
+    √ RT-04: server with unrestricted egress (Medium)
+    • RT-01: forged Kerberos tickets not detected
+    • RT-02: legacy hosts without EDR
+    • RT-03: alerts not reviewed out of hours
+
+300. What are the two cycles in F3EAD that feed each other?
+    √ Operations (IR) and intelligence
+    • Detection and response
+    • Audit and assessment
+    • Prevention and recovery
+
+301. When was NIST SP 800-61 Rev. 3 published, and what did it supersede?
+    • February 2024; it superseded CSF 1.1
+    • 2012; it superseded Rev. 1
+    • 2020; it superseded SP 800-53 Rev. 4
+    √ 3 April 2025; it superseded Rev. 2 (August 2012)
+
+302. What does ID.IM-04 require?
+    • Improvements identified from security tests and exercises
+    • Improvements identified from executing processes
+    • Stakeholders are notified
+    √ Incident response plans are established, communicated, maintained and improved
+
+303. Which IR metric measures the time from first malicious action to detection?
+    • MTTR
+    • Coverage
+    • Closure
+    √ MTTD
+
+304. In the exercise programme example, which activities are annual?
+    √ Penetration test and covert red team
+    • Vulnerability scanning and purple sessions
+    • Tabletop and lessons learned
+    • DORA TLPT
+
+305. Which are pillars of a resilient strategy in the lecture?
+    √ Govern, know your threats, defence in depth, ready to respond, recover and adapt
+    • Buy, install, forget
+    • Detect, ignore, close
+    • Plan, patch, pay
+
+306. Which section of the sample IR plan template defines event vs incident and categories?
+    • Scope
+    √ Definitions and classification
+    • Authority and approval
+    • Contacts and resources
+
+307. Which section of the template includes the GDPR 72h clock and out-of-band backup channels?
+    • Evidence and legal
+    √ Communications plan
+    • Response procedures
+    • Metrics, review and maintenance
+
+308. How often should the IR plan be reviewed according to the template?
+    • Every five years
+    • Only after audits
+    √ At least yearly and after major incidents
+    • Never
+
+309. In the sample severity matrix, which severity applies to 'single infected workstation, successful phishing with no spread'?
+    • SEV 1 – Critical, immediately 24/7
+    √ SEV 3 – Medium, response within 4 hours
+    • SEV 2 – High, within 1 hour
+    • SEV 4 – Low, next business day
+
+310. Which layer in the framework stack provides 'Direction, objectives, accountability'?
+    √ Governance (COBIT 2019)
+    • Risk management (ISO 31000)
+    • Security practice (NIST CSF)
+    • Service management (ITIL 4)
+
+311. Which ITIL 4 practice minimises the negative impact of incidents by restoring normal service as quickly as possible?
+    √ Incident management
+    • Problem management
+    • Continual improvement
+    • Information security management
+
+312. In the ITIL continual improvement model, which step is 'Where are we now?' in the lecture's example?
+    • Detect domain compromise in under 1 hour
+    • 80% of emulated techniques detected
+    √ Red team undetected for weeks
+    • Annual red team, quarterly purple
+
+313. Which COBIT objective is 'Managed Problems'?
+    • DSS02
+    √ DSS03
+    • APO12
+    • MEA02
+
+314. Which NIST publication is the technical guide to security testing and assessment?
+    • SP 800-84
+    • SP 800-30
+    √ SP 800-115
+    • SP 800-37
+
+315. What is the formula for risk in the lecture?
+    • Risk = Threat + Vulnerability
+    √ Risk = Likelihood × Impact
+    • Risk = Cost ÷ Benefit
+    • Risk = Impact − Controls
+
+316. What are the four risk treatment options?
+    • Avoid, ignore, delay, outsource
+    • Identify, analyse, evaluate, treat
+    √ Avoid, mitigate, transfer/share, accept
+    • Prevent, detect, respond, recover
+
+317. In the risk register example, who signs any risk acceptance?
+    • The red team lead
+    √ The business owner
+    • The SOC analyst
+    • The external auditor
+
+318. Which statement about audit vs assessment vs red team is correct?
+    • Audit uses adversary TTPs; red team checks policies
+    √ Audit checks compliance with criteria; assessment evaluates control effectiveness; red team shows what a real adversary would achieve
+    • Assessment checks compliance; audit shows adversary impact
+    • All three answer the same question
+
+319. What are the phases of the IT audit process?
+    • Scan, exploit, report
+    • Detect, contain, eradicate
+    √ Planning, fieldwork and documentation, reporting, follow-up
+    • Identify, protect, recover
+
+320. Which line in the Three Lines Model includes IT operations, the SOC and the IR team?
+    • Second line
+    • Third line
+    • None; they are external
+    √ First line: management runs and owns the controls
+
+321. An auditor asks 'Are lessons learned recorded?'. Which evidence best answers?
+    √ After-action reports and plan updates traced to them
+    • Exercise schedule
+    • Tracker with owners and due dates
+    • Risk register
+
+322. What does the 'Putting it all together' cycle begin with?
+    √ Threat intelligence, then a red/purple exercise, then findings and lessons learned
+    • Audit, then threat intelligence, then a red team exercise
+    • Risk assessment, then audit, then lessons learned
+    • Lessons learned, then threat intelligence, then an audit
