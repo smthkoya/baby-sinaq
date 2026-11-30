@@ -1,0 +1,713 @@
+1. In the security team colour shorthand, which team refers to the actual attackers trying to do damage?
+    • Red team
+    • Green team
+    • Purple team
+    • White team
+    √ Black team
+
+2. What is the primary goal of a red team?
+    • To cause as much damage as possible to prove its skills
+    √ To help the organization understand what would be detected, what would not, and how prepared it is to respond
+    • To write patches for vulnerable software
+    • To eliminate the need for security operations
+    • To replace the blue team during incidents
+
+3. Which statement best describes purple teaming?
+    • A legal agreement signed before testing
+    • A team that writes malware for research
+    • A process for replacing all incident responders
+    √ A process where red and blue teams work together, share findings quickly and shorten feedback loops
+    • An external team of regulators that audits the SOC
+
+4. What is the main problem when a red team builds its adversary persona from its own engineers' skills?
+    √ The blue team learns to defend against an artificial adversary unlike the real threats it faces
+    • The exercise becomes illegal
+    • The red team report becomes too long
+    • The exercise becomes too expensive
+    • The blue team automatically becomes more effective without realistic testing
+
+5. A red team uses HTTP beacons over 80/tcp, but the organization's main adversary uses C2 encoded in DNS. What is the risk?
+    • DNS traffic cannot be monitored at all
+    • HTTP traffic is always encrypted
+    • There is no risk, because C2 is C2
+    √ The blue team's detections and TTPs may not be effective against the real adversary
+    • Every attacker always uses the same network protocol
+
+6. Which document defines scope, out-of-bounds actions, timing and the emergency stop for a red team engagement?
+    • A software license agreement
+    • Risk register
+    • Incident report
+    • Service level agreement
+    √ Rules of Engagement
+
+7. Which neutral group sets the rules and referees a red team / blue team exercise?
+    • Blue team
+    • Black team
+    • Gold team
+    √ White team
+    • Red team
+
+8. In CISA's 2022 red team assessment (AA23-059A), which control blocked the red team from accessing one sensitive business system?
+    • Antivirus
+    • A database encryption policy
+    • A web application firewall
+    √ A multifactor authentication (MFA) prompt
+    • Perimeter firewall
+
+9. Which MITRE framework enumerates defensive countermeasures and is the counterpart of ATT&CK?
+    • Network address translation
+    • VERIS
+    • CVSS
+    • STIX
+    √ D3FEND
+
+10. In an Incident Response Plan, which section defines who may declare an incident and who approves containment actions?
+    • Contacts & resources
+    • Evidence & legal
+    √ Authority & approval / roles and responsibilities
+    • A malware signature database
+    • Metrics, review & maintenance
+
+11. How can red team findings be used for threat hunting?
+    √ By building hunting hypotheses, e.g., checking whether real attackers hit the same hosts
+    • By allowing only executives to perform threat hunting
+    • By disabling alerts that fired during the exercise
+    • By deleting the logs from the exercise
+    • They should not be used for hunting
+
+12. Which of the following is NOT one of the basic Lessons Learned questions?
+    √ Who should be blamed?
+    • Which manager should receive a financial bonus?
+    • What will we do differently next time?
+    • What did we do well?
+    • What happened?
+
+13. Why is a CVSS score alone not enough to prioritize red team findings?
+    • CVSS is only used for network devices
+    • CVSS was replaced by ITIL
+    • Because CVSS scores measure only staff productivity
+    • CVSS scores are secret
+    √ It does not fully reflect the organization's threat context and the criticality of the affected asset
+
+14. NIST SP 800-61 Revision 3 (2025) organizes incident response recommendations around which framework?
+    • ISO 9001
+    • ITIL v3
+    • ISO/IEC 9001 quality management procedures
+    • COBIT 5
+    √ NIST Cybersecurity Framework (CSF) 2.0
+
+15. Which of the following is NOT one of the six NIST CSF 2.0 functions?
+    √ Exploit
+    • Recover
+    • Govern
+    • Detect
+    • Authorize
+
+16. What is the purpose of the ITIL 4 incident management practice?
+    √ To minimize the negative impact of incidents by restoring normal service operation as quickly as possible
+    • To find the root cause of all problems
+    • To replace security incident records with financial records
+    • To approve all changes to production
+    • To protect information from unauthorized access
+
+17. A red team finding needs root-cause analysis to prevent recurrence. Which ITIL 4 practice is responsible?
+    • Service desk
+    • Release management
+    √ Problem management
+    • Capacity management
+    • Relationship management
+
+18. Which COBIT 2019 management objective is "Managed Service Requests and Incidents"?
+    • APO12
+    √ DSS02
+    • MEA04
+    • BAI10
+    • MEA01
+
+19. An organization knowingly decides to keep a risk without further action. Which risk treatment option is this?
+    • Mitigating the risk
+    • Transferring the risk
+    • Avoiding the risk
+    √ Accepting (retaining) the risk
+    • Delegating all risks permanently
+
+20. What is the correct order of the IT audit process phases?
+    • Implementation → Planning → Closure → Fieldwork
+    √ Planning → Fieldwork/documentation → Reporting → Follow-up
+    • Fieldwork → Planning → Reporting → Follow-up
+    • Follow-up → Reporting → Fieldwork → Planning
+    • Reporting → Planning → Fieldwork → Follow-up
+
+21. Which team is responsible for detecting, investigating and responding to real intrusions?
+    • Black team
+    √ Blue team
+    • External media team
+    • White team
+    • Purple facilitator
+
+22. What is the primary function of the white team during a covert exercise?
+    • Write malware for the red team
+    √ Control the exercise, deconflict activity and enforce safety rules
+    • Find software vulnerabilities using scans
+    • Approve every SOC alert
+    • Perform financial audits
+
+23. How is purple teaming best described in the lecture?
+    • An adversary group classification
+    • A legal authority for arrests
+    • An alternative to incident logging
+    √ A collaborative process rather than necessarily a separate team
+    • A method for hiding red team results
+
+24. What distinguishes a vulnerability scan from a red team exercise?
+    • A scan is always covert; red teaming always open
+    • Both are identical in scope and purpose
+    √ A scan finds known weaknesses; a red team emulates an objective-driven adversary
+    • A scan requires simulated exfiltration; red teaming only lists patches
+    • A scan tests business continuity; red teaming tests no systems
+
+25. What is the primary purpose of a tabletop exercise?
+    • Exploit production systems secretly
+    √ Discuss incident scenarios to test plans, roles and decisions
+    • Replace the change-management process
+    • Collect real attacker credentials
+    • Measure malware execution speed
+
+26. Why is written authorization essential before red team execution?
+    • It makes every target worldwide legal
+    √ It establishes permitted testing and separates an exercise from unauthorized attack
+    • It permits unrestricted data collection
+    • It replaces all business-risk decisions
+    • It removes the need for an emergency stop
+
+27. What should a red team exercise's scope define?
+    • The format of social media marketing
+    √ Which assets and objectives are in scope and what is prohibited
+    • Only the number of blue team analysts
+    • Which employees will receive awards
+    • Only the expected number of vulnerabilities
+
+28. Why must rules of engagement include an emergency stop?
+    • To avoid documenting captured data
+    • To stop blue team monitoring permanently
+    √ To halt activity quickly if safety or business operations are threatened
+    • To erase all audit logs after testing
+    • To guarantee objective completion
+
+29. What does deconfliction mean in a red team exercise?
+    • Replacing the white team with the red team
+    • Removing all security controls during testing
+    • Encrypting every finding with one password
+    • Reporting only successes to executives
+    √ Distinguishing authorized simulation from a real incident
+
+30. What is the benefit of threat-informed red teaming?
+    √ It aligns simulated tactics and infrastructure with actual adversaries of concern
+    • It guarantees no detection alerts will fire
+    • It measures only code quality
+    • It ensures the red team always uses its favourite tools
+    • It eliminates the need for threat intelligence
+
+31. Which output is most characteristic of an objective-driven red team engagement?
+    √ An attack narrative showing objectives, detections, misses and response quality
+    • A set of unrelated CVSS scores only
+    • A network speed benchmark
+    • A payroll report
+    • A list of antivirus license renewals
+
+32. What does the red team use MITRE ATT&CK for?
+    • Replacing rules of engagement
+    • Encrypting incident reports
+    √ Planning and documenting adversary tactics and techniques
+    • Determining employee salaries
+    • Approving legal invoices
+
+33. How can the blue team use ATT&CK after an exercise?
+    • Ignore technique IDs in reports
+    √ Map simulated techniques to detected, partially detected and missed activity
+    • Remove all network telemetry
+    • Skip all retesting
+    • Assign severity solely by host names
+
+34. What is the principal role of MITRE D3FEND in the lecture?
+    • Manage corporate finances
+    • Replace all security controls with penetration testing
+    √ Describe defensive countermeasures corresponding to adversary techniques
+    • List only attacker groups and malware families
+    • Measure user satisfaction
+
+35. Why is a shared ATT&CK technique identifier helpful across exercises?
+    • It removes the need for logs
+    • It guarantees the same attackers are present
+    • It prevents analysts from asking questions
+    • It replaces forensic timestamps
+    √ It makes detection coverage and progress comparable over time
+
+36. What was a key defensive weakness in CISA's 2022 red team assessment?
+    √ Insufficient monitoring across several security data sources
+    • Too many immutable backups
+    • Excessively short password-rotation intervals
+    • Overuse of phishing-resistant MFA
+    • Fully isolated legacy hosts
+
+37. What credential-related issue did the CISA 2022 assessment reveal?
+    • The domain had no authentication system
+    √ The krbtgt password had not changed in more than a decade
+    • Every account used FIDO2 keys
+    • All user passwords changed every hour
+    • The SOC disabled all service accounts before testing
+
+38. What did the MFA prompt show in the CISA 2022 assessment?
+    • Passwords had been leaked publicly
+    • MFA can never stop a red team
+    • Every blue team alert was reviewed
+    • The red team had no signed scope
+    √ A security control successfully prevented access to a sensitive system
+
+39. Which entry method was exploited in the CISA 2024 assessment after spearphishing was blocked?
+    • An employee's paper badge
+    • A public social-media page
+    • A misconfigured printer driver only
+    √ An unpatched internet-facing web server with an XXE vulnerability
+    • A physically stolen laptop only
+
+40. What overlooked artifact helped persistence in the CISA 2024 assessment?
+    • A new SIEM dashboard
+    • A validated backup manifest
+    • An approved IR plan
+    • A signed audit opinion
+    √ A web shell left from an earlier third-party security assessment
+
+41. What monitoring gap helped the 2024 CISA red team persist?
+    • A lack of marketing analytics
+    • Unrestricted use of incident hotlines
+    • Overly frequent penetration testing
+    √ Legacy hosts without EDR coverage
+    • Too many secure backup copies
+
+42. What lesson follows from a WAF being in monitoring-only mode during a known exploit?
+    • A WAF cannot log web traffic
+    • Technical vulnerabilities have no business impact
+    • Monitoring mode always blocks attacks
+    √ Leadership risk decisions and actual enforcement must be reassessed
+    • A WAF substitutes for every other security layer
+
+43. Under DORA, how often must selected significant financial entities perform TLPT at minimum?
+    • Every three days
+    • At least every twelve hours
+    √ At least every three years
+    • Once every ten years
+    • Only after an actual breach
+
+44. Which three broad phases appear in the TIBER-EU framework described in the lecture?
+    • Detection, payroll and hiring
+    • Procurement, sales and finance
+    • Planning, punishment and publicity
+    • Encryption, decryption and storage
+    √ Preparation, testing and closure
+
+45. Which NIST SP 800-53 control enhancement refers specifically to red team exercises?
+    • CP-9(1)
+    • AU-6(5)
+    • PE-3(2)
+    • AC-2(4)
+    √ CA-8(2)
+
+46. What does NIST SP 800-53 control IR-3 address?
+    • Employee payroll records
+    • Database normalization
+    √ Incident response testing
+    • Public relations monitoring
+    • Physical asset depreciation
+
+47. What occurred in the FireEye incident disclosed in December 2020?
+    √ Attackers stole FireEye's Red Team tools
+    • A red team exercise replaced all backups
+    • FireEye ceased publishing detection guidance forever
+    • FireEye announced a new banking regulation
+    • FireEye eliminated the need for threat intelligence
+
+48. How did FireEye support defenders following its tools breach?
+    • It refused to identify any possible signatures
+    • It recommended disabling all EDR tools
+    • It advised organizations to ignore the incident
+    • It removed all public security advisories
+    √ It published hundreds of detection countermeasures
+
+49. Why should red team infrastructure itself be well protected?
+    • It carries no sensitive material
+    √ Its offensive tooling and access can be attractive targets for real attackers
+    • Authorization automatically makes infrastructure secure
+    • Tools cannot be reused by real adversaries
+    • Only blue team workstations need monitoring
+
+50. What is the central goal of a collaborative red-blue culture?
+    • Keep findings confidential from defenders forever
+    • Avoid discussing failed detections
+    • Reward the side that hides more evidence
+    • Measure success only by domain administrator access
+    √ Improve detection and response rather than declare a winning team
+
+51. How does a purple exercise shorten the feedback loop?
+    √ Execute a technique, inspect detections, tune controls and retest together
+    • Run tests without any defender feedback
+    • Use only written reports without live evidence
+    • Delay all reporting until the next annual audit
+    • Remove analysts from the exercise entirely
+
+52. When is a covert red team model most appropriate?
+    • When the aim is only to review policy wording
+    • When everyone must know exactly when the attack starts
+    • When testing must produce no operational evidence
+    • When there is no emergency-stop procedure
+    √ To assess realistic detection, escalation and response end to end
+
+53. When is an open purple exercise preferable?
+    • When no security telemetry exists and no one may collect it
+    • When the goal is to avoid retesting
+    • When legal authorization is unavailable
+    √ When a team needs rapid technique-by-technique detection improvements
+    • When secrecy from the blue team is the only goal
+
+54. What is a hybrid red-purple model?
+    • An annual meeting only for auditors
+    • A test where neither team knows the scope
+    • A method of eliminating the white team
+    • A vulnerability scan with no reporting
+    √ A covert exercise followed by open collaborative learning and retesting
+
+55. Who should provide adversary profiles for threat-informed exercises?
+    • Public-relations interns only
+    √ Threat intelligence analysts
+    • Payroll administrators
+    • Accounts payable staff
+    • External journalists only
+
+56. What is the role of the purple facilitator?
+    • Replace the independent auditor
+    • Set employee performance bonuses
+    • Hide findings from management
+    • Approve unbounded access to all third-party systems
+    √ Organize joint replay, analysis and detection-tuning sessions
+
+57. Why is diversity useful in red team analysis?
+    √ It reduces shared bias and mirror-imaging of an adversary's thinking
+    • It guarantees all hypotheses are true
+    • It makes every exercise covert
+    • It eliminates the need for evidence
+    • It prevents the use of MITRE ATT&CK
+
+58. Which report component is most useful for correlating attack activity with logs?
+    • A travel-expense summary
+    • A social-media popularity score
+    √ A step-by-step timeline with timestamps
+    • A list of marketing campaigns
+    • A chart of office seating
+
+59. Why should a red team report include an executive summary?
+    • To hide whether the objective was reached
+    • To replace every technical finding with confidential jargon
+    • To eliminate remediation costs
+    • To assign blame to analysts
+    √ To explain objectives and business impact in language leaders can act on
+
+60. What information should accompany each exercise finding?
+    • Only the attacker's preferred tool name
+    • A product advertisement
+    √ Risk, root cause, a concrete fix, an owner and a retest criterion
+    • Only a screenshot without context
+    • An unrelated compliance slogan
+
+61. What is a process-level remedy for a decade-old krbtgt password?
+    • Disable every SIEM alert permanently
+    • Change the password once without recording anything
+    • Remove all user training
+    • Conclude that no other controls are necessary
+    √ Assign ownership and a repeatable credential-rotation schedule
+
+62. What does a red team success at exploiting a weakness indicate for risk analysis?
+    • CVSS can no longer be used anywhere
+    • All other vulnerabilities are irrelevant
+    • The risk has automatically been transferred
+    • Business impact can be ignored
+    √ Actual exploitability gives strong evidence relevant to likelihood
+
+63. Which three inputs does the lecture recommend for prioritizing red team findings?
+    √ Severity score, threat relevance and business impact
+    • Time of day, employee tenure and office location
+    • Only penetration-test duration
+    • Only asset name, hostname and color
+    • Vendor popularity, price and logo
+
+64. What is a useful first step after discovering a missed ATT&CK technique?
+    √ Form a hunting hypothesis and test it against relevant data
+    • Publish sensitive raw data to everyone
+    • Close the finding without checking it
+    • Delete the exercise logs
+    • Disable existing detection coverage
+
+65. Why should hunting queries be tested on a small dataset first?
+    • To guarantee every alert is malicious
+    √ To identify noisy matches and false positives before broad deployment
+    • To keep the blue team unaware of findings
+    • To replace the need for telemetry
+    • To avoid all documentation
+
+66. What is the purpose of a blameless lessons-learned meeting?
+    √ Expose process and technical gaps so the organization improves
+    • Replace the incident response plan with a list of names
+    • Prove there were no problems
+    • Avoid documenting failures
+    • Identify an employee to punish
+
+67. When should a remediation ticket be considered verified closed?
+    • As soon as a developer writes done
+    • Whenever the report is published
+    √ After a retest demonstrates the fix works
+    • When the finding is moved to a spreadsheet
+    • Before any responsible owner is assigned
+
+68. Why are repeat findings valuable as a metric?
+    √ They show whether previous lessons actually produced lasting improvements
+    • They guarantee that the threat has disappeared
+    • They prove every test succeeded
+    • They measure employee attendance only
+    • They remove the need for severity assessment
+
+69. What may justify a major security rearchitecture?
+    • A single approved change request with no findings
+    • One typo in a non-security document
+    • An increase in help-desk staffing
+    √ The same weakness recurring across several exercises or incidents
+    • A positive social media review
+
+70. What does F3EAD stand for in the lecture?
+    √ Find, Fix, Finish, Exploit, Analyze, Disseminate
+    • Forecast, Fund, Fix, Examine, Approve, Deliver
+    • Fix, Format, Finish, Enforce, Audit, Disclose
+    • Filter, Follow, Frame, Exit, Archive, Decide
+    • Find, Freeze, Filter, Encrypt, Audit, Delete
+
+71. What does NIST CSF 2.0 ID.IM-02 emphasize?
+    • Preventing all employee feedback
+    • Replacing all IR playbooks with vendor contracts
+    • Disabling active monitoring after recovery
+    √ Identifying improvements from security tests and exercises
+    • Classifying every incident as critical
+
+72. What does ID.IM-04 address in the lecture?
+    • Removing audits from governance
+    • Only firewall procurement
+    • Assigning every user admin rights
+    • Replacing NIST with ITIL
+    √ Establishing, communicating, maintaining and improving IR plans
+
+73. What does MTTD measure?
+    • Time from detection to containment
+    • Annual cost of backup storage
+    • Total incident response budget
+    • Number of malicious domains blocked
+    √ Elapsed time from first malicious activity until detection
+
+74. What does the lecture use MTTR to measure?
+    • Length of the red team report
+    • Total number of staff trained
+    • Time between two audits
+    √ Elapsed time from detection to response or containment
+    • Percentage of vulnerabilities found
+
+75. How is detection coverage measured in the lecture?
+    • Number of employee desktops purchased
+    • Number of pages in an audit
+    • Percentage of legal documents signed
+    √ Percentage of emulated techniques detected
+    • Count of physical building entrances
+
+76. Which programme element follows every red or purple exercise?
+    • Cancellation of routine vulnerability scanning
+    • Deletion of all findings
+    √ Lessons learned and an IR plan update where needed
+    • A ban on future retesting
+    • Automatic acceptance of every risk
+
+77. What is the purpose of an organization's resilience strategy?
+    • Avoid any business continuity planning
+    • Eliminate the need for senior management
+    √ Prepare, withstand, recover from and adapt after attacks
+    • Promise that no incident can ever occur
+    • Replace all incident responders with auditors
+
+78. What does an IR plan's authority and approval section specify?
+    √ Who may declare an incident and approve containment actions
+    • How to advertise security services
+    • The team's preferred programming language
+    • Only the location of backups
+    • The annual payroll schedule
+
+79. What should the severity and escalation section of an IR plan establish?
+    • Only the colors used in a dashboard
+    √ Impact criteria, response times and stakeholders to notify
+    • A universal fixed risk score for every organization
+    • A list of office furniture
+    • Unrestricted access to affected systems
+
+80. In the lecture's illustrative severity matrix, what characterizes SEV 1?
+    • A blocked harmless probe only
+    • A minor typo in a report
+    • An ordinary approved software update
+    √ A critical service outage, confirmed breach or spreading ransomware
+    • A planned vacation
+
+81. Which IR plan section covers evidence handling and chain of custody?
+    • Marketing strategy
+    • Recruitment and hiring
+    √ Evidence and legal
+    • Product roadmap
+    • Office facilities
+
+82. Why is an IR plan described as a living document?
+    • Only external auditors can read it
+    √ Exercises and incidents should trigger review, updates and version tracking
+    • It is only useful during initial hiring
+    • It should never be formally approved
+    • It must be rewritten from scratch daily
+
+83. What is COBIT 2019 primarily used for in the lecture?
+    • Employee authentication tokens
+    • Malware reverse engineering only
+    √ Governance, accountability and oversight of enterprise IT and security
+    • Live packet capture
+    • A replacement for all risk management
+
+84. What is ITIL 4 primarily used for?
+    • Designing malware infrastructure
+    • Replacing the white team
+    • Setting criminal penalties
+    • Calculating raw file hashes
+    √ Managing incidents, problems, changes and continual service improvement
+
+85. Which COBIT domain is abbreviated DSS?
+    • Develop, Sell and Support
+    • Design, Simulate and Stop
+    • Define, Store and Share
+    • Detect, Scan and Secure
+    √ Deliver, Service and Support
+
+86. Which COBIT objective is Managed Risk?
+    • BAI01
+    • DSS05
+    • MEA04
+    √ APO12
+    • DSS02
+
+87. Which COBIT objective focuses on Managed Problems?
+    √ DSS03
+    • EDM01
+    • APO12
+    • MEA02
+    • DSS05
+
+88. Which COBIT objective addresses Managed Security Services?
+    • APO12
+    • MEA04
+    • DSS02
+    √ DSS05
+    • BAI01
+
+89. Which ITIL practice seeks to find and address underlying causes of recurring issues?
+    • Service request management
+    • Incident management
+    √ Problem management
+    • Service catalogue management
+    • Deployment management
+
+90. What is the first question in ITIL's continual improvement model?
+    √ What is the vision?
+    • How many servers were purchased?
+    • What was last month's advertising budget?
+    • Which team wins the next exercise?
+    • Which host has the longest uptime?
+
+91. In ITIL's continual improvement model, what follows taking action?
+    • Approve all risks automatically
+    √ Did we get there?
+    • Remove the feedback mechanism
+    • Cancel further exercises
+    • Close all security logs
+
+92. Which risk treatment option reduces likelihood or impact through safeguards?
+    • Transfer without controls
+    • Accept
+    • Ignore
+    √ Mitigate
+    • Reclassify as a non-risk
+
+93. What does risk transfer or sharing commonly involve?
+    √ Using insurance or another arrangement to share financial consequences
+    • Hiding the risk from management
+    • Disabling legal review
+    • Deleting all documentation
+    • Automatically removing every vulnerability
+
+94. What is required for informed risk acceptance according to the lecture?
+    √ An authorized owner, documented decision, time limit and review
+    • Silence from stakeholders
+    • A permanent exemption from monitoring
+    • No evidence about likelihood
+    • No follow-up date
+
+95. Which four steps does NIST SP 800-30 use for risk assessment?
+    √ Prepare, conduct, communicate and maintain
+    • Find, fix, finish and exploit
+    • Buy, deploy, replace and retire
+    • Scan, patch, reboot and forget
+    • Detect, contain, eradicate and recover
+
+96. What distinguishes an IT audit from a red team exercise?
+    • Audits are not allowed to collect evidence
+    √ An audit checks against defined criteria and provides assurance; red teaming emulates an adversary
+    • Red teaming replaces all compliance work
+    • Red teams only examine policy documents
+    • Audits always exploit systems covertly
+
+97. Which is the correct role of the third line in the IIA Three Lines Model?
+    • Own and operate all SOC controls
+    √ Provide independent internal audit assurance
+    • Approve firewall rules on every host
+    • Perform day-to-day incident containment
+    • Write adversary malware
+
+98. What is the role of the first line in the Three Lines Model?
+    √ Management and operational teams own and run controls
+    • Red teamers approve the entire budget
+    • Regulators conduct every penetration test
+    • External auditors operate the SOC
+    • The board writes all SIEM detections
+
+99. What is the role of the second line in the Three Lines Model?
+    • Only the internal auditor provides independent assurance
+    • The help desk manages board elections
+    • Only attackers simulate incidents
+    • The media team approves every scan
+    √ Risk, security and compliance functions provide expertise and challenge
+
+100. What kind of evidence shows an IR plan has been exercised?
+    • A plan title without a revision date
+    • A random screenshot of a login page
+    √ Exercise schedules, tabletop results and red team reports
+    • An unsigned purchase order
+    • A list of non-security vendors
+
+101. What verifies an audit finding's agreed correction?
+    • Waiting until the next staff meeting
+    • Changing the document font
+    • A verbal claim without evidence
+    √ Follow-up testing demonstrating implementation and effectiveness
+    • Removing the finding from the report
+
+102. What is the final continuous-improvement link after governance and audit verification?
+    • Delete the risk register
+    √ Feed the results into the next threat-informed exercise and response cycle
+    • Suspend all telemetry collection
+    • Stop incident response training permanently
+    • Keep findings hidden from leadership
