@@ -13,6 +13,7 @@ const MODULE_SUBJECTS = {
     { file: "questions_ir_lecture5.txt", label: "Lecture 5 — Communication and Coordination" },
     { file: "questions_ir_lectures6_7.txt", label: "Lectures 6 & 7 — Recovery and Post-Incident" },
     { file: "questions_ir_lecture8.txt", label: "Lecture 8 — Red vs. Blue Team" },
+    { file: "questions_ir_additional.txt", label: "Additional Questions — Exam Quiz (322)" },
   ],
   linux: [
     { file: "questions_linux_module1.txt", label: "Module 1" },
