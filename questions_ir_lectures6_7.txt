@@ -1,0 +1,748 @@
+1. What is the Recovery phase of the incident-response cycle?
+    • Notifying the regulator
+    • Collecting forensic images
+    • The first attempt to stop the attacker
+    • Performing the initial triage of a new security alert
+    √ The process of going back to a non-incident state
+
+2. Why should IT not begin recovery before eradication is complete?
+    √ The attacker may still have access and regain control of restored systems
+    • Backups are too slow
+    • Because verification requires disabling all audit logging
+    • It raises licence costs
+    • Regulators forbid it
+
+3. What does Recovery Time Objective (RTO) describe?
+    • How long backups are stored
+    • The amount of data that may be lost during recovery
+    √ The maximum time a system can be down before impact is unacceptable
+    • How much data loss is acceptable
+    • The time to detect an attacker
+
+4. For malware-infected systems, what do Brown and Roberts recommend?
+    • Change only the file extensions of infected files
+    • Change the hostname
+    √ Reformat and rebuild the system
+    • Restore the latest backup without checks
+    • Run antivirus removal twice
+
+5. Why can restoring the most recent backup be dangerous after an intrusion?
+    • It always contains expired software licences
+    • Backups are always encrypted
+    √ It may contain the attacker’s tools if taken after the compromise
+    • Recent backups are too large
+    • Backups cannot be restored to new hardware
+
+6. Which NIST CSF 2.0 outcome requires verifying backups before using them for restoration?
+    • RS.CO-02
+    • RC.RP-06
+    √ RC.RP-03
+    • ID.IM-04
+    • PR.AT-01
+
+7. In the 3-2-1 backup rule, what does the “1” stand for?
+    • One administrator
+    • One encryption key
+    • One backup per year
+    √ One copy kept offsite
+    • One copy on the same production disk
+
+8. In the monitoring lifecycle, which step runs new detection rules against known-good data to catch false positives?
+    • Encrypting all backup media without testing
+    √ Testing
+    • Retirement
+    • Creation
+    • Deployment
+
+9. Which question is NOT one of the four basic lessons-learned questions?
+    √ Who should be punished for the mistake?
+    • What will we do differently next time?
+    • What did we do well?
+    • What happened?
+    • What could we do better?
+
+10. Which phase of the incident-response cycle do Brown and Roberts call the defender’s chance to get ahead of the adversary?
+    • Eradication
+    • Containment
+    • Encrypting all backup media without testing
+    • Recovery
+    √ Preparation
+
+11. According to the Verizon 2026 DBIR, what became the most common initial access vector?
+    • Misdelivery of email
+    • Stolen credentials
+    • Physical theft
+    √ Vulnerability exploitation
+    • Physical theft of laptop devices
+
+12. Which control type is a SIEM alert on suspicious logins?
+    • Deterrent only
+    • Compensating
+    √ Detective
+    • Preventive
+    • Corrective
+
+13. Which MFA type does CISA describe as phishing-resistant?
+    • SMS codes
+    • Voice call codes
+    • Simple push approve/deny
+    √ FIDO2/WebAuthn security keys
+    • SMS one-time passwords
+
+14. What is the main goal of network segmentation?
+    • Replace the need for backups
+    • Removing the need for authentication
+    • Reduce licence costs
+    √ Limit how far an attacker can move inside the network
+    • Increase internet speed
+
+15. What does least privilege mean?
+    • Everyone gets administrator rights to save time
+    • All users receive the same administrator permissions
+    √ Users and processes get only the access needed for their tasks
+    • Passwords are never changed
+    • Only managers may log in
+
+16. Zero trust (NIST SP 800-207) means:
+    • Disconnecting from the internet
+    • Never trusting employees
+    • Removing all firewalls
+    √ No implicit trust based only on network location
+    • All internal network addresses are automatically trusted
+
+17. Under Azerbaijan’s CII Rules, how often must an external audit be carried out at minimum?
+    • Every month
+    • Every five years
+    • Only once every three years
+    √ Once a year
+    • Only after an incident
+
+18. When should recovery start after a cyber incident?
+    • Only after the annual audit
+    • Immediately after a ransom demand
+    • As soon as the first alert fires
+    • Before any credentials are reset
+    √ After eradication has been confirmed and the attack vector closed
+
+19. Which activity must be completed before reconnecting a restored system?
+    • Remove all security patches
+    • Grant broad administrator access
+    • Erase the incident timeline
+    √ Verify it is clean and monitoring works
+    • Disable every logging service
+
+20. What does Recovery Point Objective (RPO) measure?
+    • The expected cost of a firewall
+    √ The maximum acceptable amount of data loss expressed as time
+    • The number of backups stored onsite
+    • The maximum number of user accounts
+    • The time needed to detect phishing
+
+21. What should determine the order in which business systems are restored?
+    √ Business impact analysis and service dependencies
+    • The size of the operating system
+    • Alphabetical order of hostnames
+    • The age of the hardware
+    • The location of the system administrator
+
+22. In the lecture's typical restoration sequence, what is restored first?
+    • End-user laptops
+    • Optional reporting dashboards
+    √ Trusted identity and authentication infrastructure
+    • The internal wiki
+    • Office printers
+
+23. Why is restoring an application onto a compromised directory unsafe?
+    • The application will always lose its license
+    • It makes DNS unnecessary
+    • It automatically removes service accounts
+    √ The underlying identity system may let the attacker regain access
+    • It prevents backups from being encrypted
+
+24. When might replacing hardware be necessary instead of reformatting it?
+    • When a user forgets a password
+    • Whenever one phishing email arrives
+    • After every routine vulnerability scan
+    √ When firmware-level compromise is suspected
+    • Whenever a log file is rotated
+
+25. Why is reinstalling an operating system without reformatting risky?
+    • It guarantees firmware is clean
+    √ Malicious files on the old disk may remain
+    • It removes the need for verification
+    • It always destroys every backup
+    • It disables all domain controllers globally
+
+26. How should investigators choose a safe backup restore point?
+    • Use a backup without checking the timeline
+    • Always choose the newest copy
+    • Choose whichever backup is largest
+    √ Choose a point before the earliest known attacker activity
+    • Select the copy with the most users
+
+27. What is the purpose of an isolated test restoration?
+    • To make the network permanently unreachable
+    • To bypass account resets
+    √ To inspect and verify restored assets before reconnecting them
+    • To avoid testing the application
+    • To delete forensic evidence
+
+28. In the 3-2-1 backup rule, what does the number 3 represent?
+    • Three password rotations per day
+    √ Three copies of important data
+    • Three recovery exercises per month
+    • Three separate data centres in one city
+    • Three administrators with backup access
+
+29. In the 3-2-1 backup rule, what does the number 2 represent?
+    • Two incident commanders
+    • Two permanent domain administrators
+    √ Two different types of storage media
+    • Two encryption algorithms on every file
+    • Two identical online folders only
+
+30. Why should an offline backup copy be maintained?
+    • To replace incident monitoring
+    • To make encryption unnecessary
+    • To eliminate recovery testing
+    √ To keep a copy unreachable by network-based ransomware
+    • To prevent all hardware failure
+
+31. According to the lecture's CBAR banking rule, how often must backup restoration be tested at minimum?
+    • Every 15 minutes
+    • Only after a ransomware attack
+    • Once every ten years
+    √ At least once per year with documented results
+    • Never if backups are encrypted
+
+32. Why should sessions be revoked after resetting compromised passwords?
+    • Session revocation fixes all vulnerabilities
+    • Sessions have no relation to attacker access
+    • Password resets remove all malicious scheduled tasks
+    • New passwords automatically erase disk images
+    √ Existing authenticated sessions may remain valid
+
+33. After a domain compromise, what special Active Directory account does the lecture say to reset twice?
+    • DefaultAccount
+    • LocalService
+    • Guest
+    • IUSR
+    √ KRBTGT
+
+34. What is the purpose of a configuration baseline during recovery?
+    • To determine the company's market value
+    • To count users without checking permissions
+    √ To compare restored settings with an approved secure standard
+    • To automate ransom negotiations
+    • To replace all vulnerability scans
+
+35. Which finding would indicate persistence may remain after restoration?
+    √ An unknown scheduled task starting an attacker-controlled script
+    • A documented backup test
+    • A verified golden image hash
+    • An unchanged access-control policy
+    • An approved patch installation
+
+36. How can file hashes contribute to integrity verification?
+    • They automatically revoke stolen tokens
+    √ They reveal unexpected changes compared with known-good files
+    • They identify the attacker's nationality
+    • They restore lost network connections
+    • They prove all user accounts are secure
+
+37. What does an IOC sweep look for?
+    • The number of help-desk tickets
+    • Only unused storage capacity
+    • Public relations statements
+    √ Previously observed attack indicators across systems
+    • The organization's financial forecast
+
+38. What does an application owner's acceptance test establish?
+    • That no malware has ever existed on any network
+    • That regulatory reporting is optional
+    • That the attacker has been arrested
+    • That patching can stop permanently
+    √ That the restored service works correctly for its business purpose
+
+39. Why might antivirus scans miss living-off-the-land activity?
+    • The tools cannot run on Windows
+    • Such attacks never create events
+    • Antivirus always scans only printers
+    √ Attackers can abuse legitimate built-in tools and settings
+    • All suspicious commands are encrypted backups
+
+40. What is LOLBAS associated with in the lecture?
+    • An incident-reporting deadline
+    • A backup encryption standard
+    • A physical access-control scheme
+    √ Legitimate Windows binaries abused by attackers
+    • A type of regulator audit
+
+41. What is GTFOBins associated with?
+    • A secure DNS registrar
+    • A banking reporting portal
+    • A disk failure metric
+    • A Windows-only antivirus database
+    √ Legitimate Linux or Unix utilities that may be abused
+
+42. Which signs merit heightened monitoring after recovery?
+    • Only printer ink levels
+    • Only normal salary payments
+    • Only successful routine backup tests
+    • Only preapproved maintenance windows
+    √ Known attack indicators, unusual accounts, and beaconing
+
+43. When can recovery formally be declared complete?
+    • When all employee phones are replaced
+    √ When documented criteria and supporting evidence have been satisfied
+    • When the first restored host boots
+    • When the attacker stops sending messages
+    • When the incident is no longer in the news
+
+44. What should evidence of a closed initial attack vector include?
+    √ A successful verification scan or test after the fix
+    • A new incident code name
+    • A verbal assurance with no records
+    • The attacker's public statement
+    • A longer management meeting
+
+45. Why must remediation address the root cause rather than only remove malware?
+    √ Otherwise the same process failure or weakness can enable another incident
+    • Backups become unnecessary after malware removal
+    • Root causes are only relevant to insurance
+    • It avoids documenting affected assets
+    • Removing malware prevents every future attack
+
+46. What is the exploitation-stage remediation objective?
+    • Measure the employee satisfaction score
+    √ Fix or block the vulnerability or weakness used to enter
+    • Write a media holding statement
+    • Archive old payroll emails
+    • Increase administrator privileges
+
+47. What is the installation-stage remediation objective?
+    • Notify shareholders of annual revenue
+    • Skip endpoint verification
+    • Delete user training materials
+    • Increase all firewall port ranges
+    √ Remove attacker-installed tools and restore altered settings
+
+48. What should be done when the attacker stole usable API keys?
+    • Keep them active until the next annual audit
+    • Change only the server hostname
+    • Remove backups containing unrelated data
+    • Publish the keys to warn the public
+    √ Revoke and replace the exposed keys
+
+49. Which vulnerability should be prioritized strongly under the lecture's patch-management guidance?
+    • A spelling issue in an internal wiki
+    √ An actively exploited internet-exposed vulnerability on a critical system
+    • An old vulnerability in a decommissioned asset
+    • A cosmetic issue on an isolated test workstation
+    • A patch for a system the organisation does not own
+
+50. What does the CISA KEV catalogue identify?
+    • Only theoretical vulnerabilities with no attacks
+    √ Vulnerabilities known to be exploited in the wild
+    • All software that has passed an audit
+    • Every possible user password
+    • A list of incident response team members
+
+51. What is a recommended temporary step if no vulnerability patch is available?
+    √ Isolate the system, restrict access, and monitor closely
+    • Expose the affected port to the internet
+    • Give every user local administrator rights
+    • Ignore the problem until next year
+    • Disable all audit logs
+
+52. Why should a vulnerability be rescanned after patching?
+    √ To confirm the weakness was actually fixed
+    • To decide the company's insurance premium
+    • To replace incident documentation
+    • To prove all employees read the policy
+    • To restore deleted evidence
+
+53. Which action reduces credential-based re-entry?
+    • Expand anonymous access
+    • Allow old dormant accounts indefinitely
+    • Preserve stolen passwords unchanged
+    √ Remove attacker accounts and rotate stolen credentials
+    • Disable multifactor authentication
+
+54. How does network segmentation help deny lateral movement?
+    • It guarantees no phishing email arrives
+    • It removes the need for strong authentication
+    • It replaces the need for detection
+    • It deletes all traces of malware
+    √ It restricts which network zones compromised systems can reach
+
+55. What is the correct order for a detection rule's lifecycle?
+    √ Creation, testing, deployment, refinement, retirement
+    • Testing, retirement, deployment, creation, refinement
+    • Deployment, retirement, creation, testing, refinement
+    • Refinement, creation, retirement, deployment, testing
+    • Creation, retirement, testing, refinement, deployment
+
+56. Why should new detection rules be tested against known-good data?
+    • To hide all attacker activity
+    • To remove the need for SIEM analysts
+    • To convert them into backup files
+    • To avoid collecting event logs
+    √ To identify excessive false positives before deployment
+
+57. Why can an overly specific indicator rule be weak?
+    √ It may miss the same attacker after a small change
+    • It cannot run on any SIEM
+    • It detects every legitimate program
+    • It automatically revokes compromised passwords
+    • It prevents all false positives by definition
+
+58. What is the purpose of retiring obsolete detection rules?
+    √ To reduce noise and maintenance burden from rules no longer useful
+    • To erase every record of an incident
+    • To let attackers bypass containment
+    • To avoid conducting lessons learned
+    • To disable the security program permanently
+
+59. What should a lessons-learned meeting use to establish what happened?
+    √ A documented timeline from the shared incident record
+    • Only the last security alert
+    • Unverified rumours from social media
+    • Only the CEO's recollection
+    • A list of employee performance ratings
+
+60. Which question best reflects a blameless after-action review?
+    • Which employee deserves punishment?
+    • How can we avoid recording errors?
+    • Who can we publicly shame?
+    • Why did the user not magically know the sender?
+    √ What allowed the phishing message to reach the user and how was it reported?
+
+61. What is an After Action Report (AAR)?
+    • A confidential malware decryption key
+    • An employee vacation schedule
+    √ A documented review of the incident, response, outcomes, and improvements
+    • A replacement for firewall rules
+    • A backup storage device
+
+62. Which AAR section explains how the attacker entered and why it was possible?
+    • Annual budget
+    • Hardware procurement list
+    • Office contact directory
+    √ Root cause
+    • Brand guidelines
+
+63. What must accompany each improvement in a useful AAR action plan?
+    • Only a generic suggestion
+    √ An accountable owner, deadline, and status
+    • A new public website domain
+    • Only the name of the person who made a mistake
+    • A statement with no measurable outcome
+
+64. How should a team verify a lesson has actually been implemented?
+    • Stop measuring improvement
+    • Assume it is complete after the meeting
+    • Wait for another successful attack
+    • Delete its action item immediately
+    √ Retest the fix and update the relevant plans or playbooks
+
+65. Which incident-response phase directly benefits from lessons learned after the review?
+    • Credential dumping
+    • Initial exploitation by the attacker
+    • Malware installation
+    √ Preparation
+    • Data exfiltration
+
+66. What is meant by attack surface mapping?
+    • Recording only executive devices
+    • Measuring office floor area
+    • Counting phishing messages after deletion
+    √ Identifying systems, services, and assets that attackers might reach
+    • Mapping only servers already compromised
+
+67. Why is telemetry a core element of preparation?
+    • Telemetry prevents every password leak
+    • Telemetry automatically replaces all controls
+    √ Without useful logs and visibility, an intrusion can be difficult to detect
+    • Monitoring makes backups unnecessary
+    • Logs cannot be used during investigation
+
+68. Which activity is a tabletop exercise?
+    √ A team discussion of a simulated incident and required decisions
+    • A public breach notification
+    • An automatic malware signature update
+    • An uncontrolled production penetration test
+    • A mandatory reformat of all endpoints
+
+69. In the lecture's Verizon 2026 DBIR figures, what percentage of breaches involved the human element?
+    • 91%
+    √ 62%
+    • 12%
+    • 5%
+    • 100%
+
+70. In the lecture's Verizon 2026 DBIR figures, what percentage involved a third party?
+    • 4%
+    • 88%
+    √ 48%
+    • 1%
+    • 10%
+
+71. What is the difference between preventive and detective security controls?
+    • Preventive controls always restore backups
+    • Both categories mean physical locks only
+    • Detective controls are never technical
+    • Detective controls only stop users from logging in
+    √ Preventive controls try to stop attacks; detective controls identify activity
+
+72. Which is an example of a corrective technical control?
+    • An employee access policy
+    • A firewall rule that blocks inbound traffic
+    • A badge for building entry
+    √ Restoring a system from a clean backup
+    • A regular awareness poster
+
+73. Which is an example of a detective technical control?
+    • A backup stored offsite
+    • A locked server room
+    √ A SIEM alert for suspicious authentication
+    • A quarterly budget meeting
+    • Mandatory password complexity
+
+74. What is defense in depth?
+    • Putting all assets in one flat network
+    √ Using multiple security layers so one control failure does not expose the whole system
+    • Removing all redundancy
+    • Giving every user admin access
+    • Trusting a single perimeter firewall
+
+75. Which control type best describes a locked server-room door?
+    • Administrative detective control
+    • Administrative corrective control
+    √ Physical preventive control
+    • Technical corrective control
+    • Technical detective control
+
+76. According to the lecture, how many functions are in NIST CSF 2.0?
+    • Three
+    √ Six
+    • Nine
+    • Twelve
+    • Twenty
+
+77. Which framework provides 18 prioritized cybersecurity controls in version 8.1?
+    • NIST SP 800-207 alone
+    • GDPR Article 33
+    • NIST SP 800-86
+    • The Budapest Convention
+    √ CIS Critical Security Controls
+
+78. Which framework in the lecture has 93 Annex A controls in four themes?
+    • FIRST TLP 2.0
+    • CISA KEV
+    • NIST SP 800-34
+    • MITRE ATT&CK alone
+    √ ISO/IEC 27001:2022
+
+79. Why is simple push MFA susceptible to MFA fatigue?
+    • It always uses phishing-resistant keys
+    • A push notification cannot reach mobile devices
+    • It requires no account credentials
+    • It disables password reset
+    √ Repeated unsolicited prompts may cause a user to approve one
+
+80. Which authentication method is strongest against phishing in the lecture?
+    • Voice call one-time passwords
+    • Simple push approve/deny
+    • SMS verification codes
+    • An email containing a reusable code
+    √ FIDO2/WebAuthn security keys
+
+81. Which systems should receive MFA priority?
+    • Only internal wiki pages
+    • Only public printers
+    • Only disconnected archives
+    • Only noncritical test systems
+    √ Remote access, email, privileged accounts, and cloud consoles
+
+82. What distinguishes a segmented network from a flat network?
+    • All firewall rules are disabled
+    • Every host uses the same administrator password
+    • Users can access all payment systems by default
+    √ Traffic between zones is controlled instead of everything reaching everything
+    • No asset has an IP address
+
+83. What does operational technology (OT) refer to in the lecture?
+    • An authentication token format
+    • The security team's public website
+    √ Systems controlling physical equipment such as pipelines or factories
+    • Only office word processors
+    • A backup-compression algorithm
+
+84. What does least privilege require for service accounts?
+    • Allow unrestricted lateral movement
+    • Grant every account domain admin access
+    • Share one password between all services
+    • Keep permissions forever after projects end
+    √ Grant only permissions necessary for their assigned functions
+
+85. What is separation of duties?
+    • Eliminating approval records
+    √ Dividing critical actions so no single person controls an entire process
+    • Keeping users in the same network segment
+    • Giving contractors permanent admin access
+    • Assigning all approvals to one administrator
+
+86. Why is just-in-time privileged access useful?
+    • It allows anonymous service accounts
+    • It removes all logging requirements
+    • It disables MFA during maintenance
+    • It permanently grants domain administrator access
+    √ Elevated rights exist only during an authorized task
+
+87. What is privilege creep?
+    • A decrease in network bandwidth
+    • The automatic expiry of all user accounts
+    √ Accumulation of permissions no longer needed after role changes
+    • The theft of an encryption key
+    • An approved one-time admin elevation
+
+88. What should happen to access when an employee leaves?
+    √ Accounts and permissions should be disabled promptly
+    • All audit logs should be deleted
+    • The password should be shared with the team
+    • The account should become domain admin
+    • Privileges should remain for six months
+
+89. What is a core principle of zero trust?
+    √ No implicit trust is granted solely because a request originates inside the network
+    • Internal users are always trusted
+    • Only external devices are subject to monitoring
+    • Once authenticated, users receive all resources
+    • Firewalls are unnecessary in every case
+
+90. Which factors are checked when deciding access under zero trust?
+    • Only the building's street address
+    • Only whether the laptop is expensive
+    • Only the month when an account was created
+    √ Identity, device health, and request context
+    • Only employee seniority
+
+91. Why is a reporting culture valuable during incident response?
+    • It eliminates the need for technical controls
+    √ Employees report suspected incidents early without fearing punishment
+    • It replaces all security education
+    • It guarantees every reported alert is malicious
+    • It discourages workers from admitting mistakes
+
+92. What is the purpose of awareness training for all employees?
+    • Require all employees to administer firewalls
+    • Train only security executives
+    • Teach every employee reverse engineering
+    √ Help them recognize common risks and know how to report them
+    • Replace software patching
+
+93. What is the best example of role-based cybersecurity training?
+    • Showing the same generic poster to every worker
+    √ Teaching help-desk staff to verify identity before password resets
+    • Having every employee study kernel exploitation
+    • Requiring all users to manage the SIEM
+    • Publishing the company's profit report
+
+94. According to the lecture's CBAR rule, how often should banks provide awareness to employees, contractors, and customers?
+    • Only once on hiring
+    • Every five years
+    • Once every ten years
+    • Only after a breach
+    √ At least twice per year
+
+95. According to the lecture, where must proof of relevant CII training be recorded?
+    • Only on public social media
+    √ In the CII Registry
+    • In a personal notebook with no controls
+    • Only in the employee's private inbox
+    • In the attacker's infrastructure
+
+96. What is the primary question answered by a security audit?
+    • Which phishing message is most convincing?
+    • How much storage does the backup need?
+    √ Are we complying with applicable policies and requirements?
+    • Can an attacker exploit this system in a test?
+    • How quickly can a red team move laterally?
+
+97. What is the primary question answered by a security assessment?
+    • Is every document written in English?
+    √ How effectively do the defenses work against real threats?
+    • Did finance approve the travel budget?
+    • Was the organization's logo approved?
+    • Are all staff contracts the same length?
+
+98. Which activity automatically identifies known vulnerabilities and missing patches?
+    • Manual invoice review
+    • External media briefing
+    √ Vulnerability scanning
+    • Public relations monitoring
+    • Business continuity insurance
+
+99. How does a penetration test differ from a vulnerability scan?
+    • Scans always exploit every finding
+    • A penetration test is just a compliance interview
+    √ Humans attempt exploitation within an agreed scope
+    • Scans replace any need for authorization
+    • A penetration test can never include network systems
+
+100. What is a red-team exercise meant to test?
+    • Only whether an employee remembers a policy sentence
+    • Only backup compression efficiency
+    √ Detection and response against emulated adversary behavior
+    • Only public speaking skills
+    • Only the physical office layout
+
+101. Why should red-team exercises reflect realistic adversary TTPs?
+    • Blue teams should know every exact test step
+    • All adversaries use identical command-and-control channels
+    • Realistic methods are forbidden in controlled tests
+    √ Otherwise defenders may optimize for simulated behavior unlike real attacks
+    • ATT&CK cannot describe techniques
+
+102. According to the lecture's CII testing calendar, how often is a penetration test required at minimum?
+    • Once every ten years
+    • Every business day
+    √ At least once every year
+    • Only after an incident
+    • Only every five years
+
+103. Under the lecture's CII rules, how far in advance should the cyber centre be notified before a penetration test?
+    √ At least seven days
+    • No advance notice is required
+    • One hour
+    • Exactly 72 hours
+    • At least six months
+
+104. According to the lecture's banking rule, how often must a reserve centre be operated for continuity testing?
+    √ At least twice per year
+    • Never if an insurer exists
+    • Every 30 minutes
+    • Only after a successful ransomware attack
+    • Once every five years
+
+105. What should happen after a security audit identifies a significant weakness?
+    • Delete the scan data before investigation
+    • Wait until the next compromise
+    √ Rate the risk, assign an owner and deadline, fix it, then retest
+    • Publish all credentials to increase transparency
+    • Close the finding without evidence
+
+106. Which NIST CSF 2.0 improvement outcome concerns findings from tests and exercises?
+    √ ID.IM-02
+    • RS.CO-02
+    • PR.AA-05
+    • RC.RP-03
+    • PR.AT-01
+
+107. What is the ultimate purpose of post-incident activities?
+    • Restore only noncritical services
+    • End all security training permanently
+    • Remove all security monitoring
+    • Avoid documenting what happened
+    √ Turn incident findings into stronger preparation and lower future risk
