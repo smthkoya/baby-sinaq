@@ -5,6 +5,11 @@ const MODULE_SUBJECTS = {
   social_psychology: [
     { file: "questions_social_psychology.txt", label: "All 528 Questions" },
   ],
+  mobile_forensics: [
+    { file: "questions_mobile_forensics_module1.txt", label: "Module 1 — Introduction to Mobile Forensics" },
+    { file: "questions_mobile_forensics_module2.txt", label: "Module 2 — Apple iOS Structure" },
+    { file: "questions_mobile_forensics_module3.txt", label: "Module 3 — Android Structure" },
+  ],
   incident_response: [
     { file: "questions_ir_lecture1.txt", label: "Lecture 1" },
     { file: "questions_ir_lecture2.txt", label: "Lecture 2" },
