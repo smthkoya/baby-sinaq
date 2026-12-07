@@ -1,0 +1,287 @@
+1. [Module 01] What is the main purpose of mobile forensics?
+√ To extract, preserve, and analyze evidence from mobile devices
+• To improve smartphone battery performance
+• To develop new mobile applications
+• To increase cellular network speed
+
+2. [Module 01] What is digital evidence in the context of mobile forensics?
+• Only printed documents recovered from an office
+• Only files found on an external hard drive
+• Any information that has already been deleted
+√ Information stored, processed, received, or transmitted by an electronic device that may support an investigation
+
+3. [Module 01] Why are mobile devices important sources of forensic evidence?
+• They never synchronize data with other devices
+• They contain no volatile information
+√ They store personal data, communications, activities, and location-related information
+• They cannot be remotely accessed
+
+4. [Module 01] Which objective is central to handling mobile evidence?
+• Installing the newest operating system immediately
+√ Preserving data integrity while minimizing unnecessary changes
+• Removing all account passwords
+• Deleting duplicate application data
+
+5. [Module 01] Which factor makes mobile forensics more challenging than traditional disk forensics?
+√ Traditional write-protection methods may not work for mobile extraction
+• Mobile devices cannot store images
+• Mobile operating systems use no encryption
+• Smartphones cannot be connected to computers
+
+6. [Module 01] Which issue can arise because mobile data is synchronized across devices?
+• Only one copy of every file can exist
+• Syncing prevents data alteration
+• No cloud data can be relevant
+√ Evidence may change remotely or exist in multiple locations
+
+7. [Module 01] Which is an example of a mobile-forensics challenge?
+• Identical hardware on every phone
+• Guaranteed access without a passcode
+√ Different hardware, operating systems, and security protections
+• Permanent preservation of all deleted data
+
+8. [Module 01] Which two mobile operating systems are the technical focus of the course?
+• Tizen and HarmonyOS
+√ Android and iOS
+• Windows and Linux Desktop
+• BlackBerry OS and Symbian
+
+9. [Module 01] How many bits make one byte?
+√ Eight
+• Two
+• Four
+• Sixteen
+
+10. [Module 01] What form is digital data stored in at the lowest level?
+• Only hexadecimal characters
+• Only printed ASCII letters
+• Only decimal fractions
+√ Binary values represented as zeros and ones
+
+11. [Module 01] Which artifact may reveal communication activity on a phone?
+• Screen brightness setting alone
+• Battery color
+√ Call logs
+• Phone case material
+
+12. [Module 01] Which group contains common smartphone evidence sources?
+• Only installed fonts and wallpapers
+√ Messages, photos, browser history, and application data
+• Only the model's retail price
+• Only charging accessories
+
+13. [Module 01] What is a key principle when first encountering a mobile device as evidence?
+√ Document its current condition and state before making changes
+• Immediately factory-reset the device
+• Unlock it using random passcodes
+• Connect it to any available public Wi-Fi
+
+14. [Module 01] Which question should an examiner ask when a phone is first seized?
+• Which ringtone does the owner prefer?
+• How much did the phone cost?
+• What color is the protective case?
+√ Is the phone powered on or off?
+
+15. [Module 01] Why should the device's battery state be documented?
+• Battery level determines the owner's identity
+• Battery state always reveals deleted messages
+√ A shutdown may affect access to volatile data and encryption states
+• Charging a phone automatically decrypts all data
+
+16. [Module 01] According to the module, what is the preferred action if a seized phone is already ON?
+• Power it off immediately without recording anything
+√ Keep it on and isolate it from networks while documenting its state
+• Reset it to prevent incoming messages
+• Remove the storage chip before examining it
+
+17. [Module 01] According to the module, what is the preferred action if a seized phone is already OFF?
+√ Keep it off until a suitable authorized acquisition plan is chosen
+• Boot it immediately and sign in to an account
+• Turn it on to check social media
+• Connect it to a cellular network to synchronize data
+
+18. [Module 01] Why might switching off a powered-on phone be harmful to evidence collection?
+• It guarantees permanent access to protected files
+• It preserves every RAM artifact
+• It automatically exports all messages
+√ It may trigger a protected lock or encryption state and lose volatile data
+
+19. [Module 01] Which threat is network isolation intended to reduce?
+• Scratches on the device's screen
+• Changes in the phone's physical weight
+√ Remote wiping, synchronization, or other remote changes to evidence
+• Loss of the device's manufacturer label
+
+20. [Module 01] What is a Faraday bag primarily used for in mobile forensics?
+• Decrypting an encrypted file system
+√ Blocking radio communication to isolate the device
+• Repairing damaged flash chips
+• Increasing the strength of a cellular signal
+
+21. [Module 01] Why is removing a SIM card not always sufficient to isolate a phone?
+√ Wi-Fi and Bluetooth may remain available
+• It always turns off every radio
+• It always removes all cloud accounts
+• It permanently disables the operating system
+
+22. [Module 01] What is a limitation of using airplane mode for forensic isolation?
+• It always causes the SIM card to melt
+• It permanently erases the internal storage
+• It necessarily creates a physical image
+√ Some wireless functions may remain enabled or be re-enabled
+
+23. [Module 01] Which type of lock is Apple Activation Lock an example of?
+• SIM PIN lock
+• Carrier-frequency lock
+√ Cloud or account-based lock
+• Memory-card write protection
+
+24. [Module 01] Which of the following is a local device-lock mechanism?
+• A cloud backup schedule
+√ PIN, password, pattern, or biometrics
+• A cellular carrier contract
+• A device purchase receipt
+
+25. [Module 01] Which category includes SIM PIN and PUK?
+√ SIM/network locks
+• Cloud locks
+• File-system snapshots
+• Application sandboxes
+
+26. [Module 01] What is the first stage of the mobile forensics process shown in the lecture?
+• Publish the final report
+• Delete unnecessary evidence
+• Replace the operating system
+√ Identify and preserve
+
+27. [Module 01] Which step follows identification and preservation in the lecture's workflow?
+• Present conclusions
+• Publicly disclose the case
+√ Acquire data
+• Destroy the original evidence
+
+28. [Module 01] Which stage interprets messages, application records, and metadata?
+• Network shielding
+√ Analyze evidence
+• Charging the phone
+• Removing the SIM tray
+
+29. [Module 01] What is the purpose of the reporting stage?
+√ Document examination methods, findings, and limitations
+• Hide the acquisition method
+• Replace the evidence with guesses
+• Remove the chain-of-custody record
+
+30. [Module 01] What does logical acquisition primarily extract?
+• A guaranteed bit-for-bit copy of every storage cell
+• Only the phone's external casing
+• Only data that has been overwritten
+√ Data accessible through the operating system, such as messages and contacts
+
+31. [Module 01] What distinguishes file-system acquisition from basic logical acquisition?
+• It requires no interaction with the device in any case
+• It extracts only the contact list
+√ It captures file-system structure and app-related files more extensively
+• It never accesses application data
+
+32. [Module 01] What is the defining characteristic of physical acquisition?
+• Only photos of the phone screen
+√ A bit-by-bit image of accessible device storage
+• Only a cloud backup export
+• Only a list of installed apps
+
+33. [Module 01] Which acquisition method may retrieve data synchronized to an online account?
+√ Cloud acquisition
+• Manual screenshotting only
+• SIM removal
+• Screen calibration
+
+34. [Module 01] Which technique involves removing a memory chip to read it separately?
+• Logical extraction
+• Bluetooth pairing
+• Application sandboxing
+√ Chip-off
+
+35. [Module 01] Which advanced acquisition technique uses board-level access for examination?
+• Airplane mode
+• Cloud synchronization
+√ JTAG
+• Browser export
+
+36. [Module 01] Which technique is described as the most complex in the lecture's acquisition pyramid?
+• Manual extraction
+√ Micro read
+• Logical analysis
+• Hex dump
+
+37. [Module 01] What does manual extraction involve?
+√ Viewing device data and recording it through manual interaction and photographs
+• Always obtaining a raw physical image
+• Automatically reading every deleted database
+• Only requesting cloud-provider records
+
+38. [Module 01] What is the function of a hex dump technique in the lecture?
+• Encrypting the handset during seizure
+• Changing the phone's carrier
+• Turning pictures into paper photographs
+√ Obtaining a raw memory dump for binary-level analysis
+
+39. [Module 01] Which three on-device evidence sources are highlighted in the lecture?
+• Keyboard, mouse, and monitor
+• Cloud server, firewall, and router
+√ Handset memory, SIM card, and external memory card
+• Camera lens, battery, and charging brick
+
+40. [Module 01] Why should investigators examine the handset, SIM, and memory card separately?
+• All three necessarily contain identical files
+√ Different relevant artifacts may exist in each location
+• The handset never stores user data
+• A SIM card always stores all app databases
+
+41. [Module 01] What is the main purpose of evidence analysis?
+√ Interpret and correlate extracted records to answer investigative questions
+• Increase free storage space
+• Automatically prove the owner committed a crime
+• Replace the need for acquisition
+
+42. [Module 01] How can mobile artifacts help establish a timeline?
+• By comparing phone colors
+• By using only battery capacity
+• By deleting inconsistent records
+√ By correlating message, log, app, and metadata timestamps
+
+43. [Module 01] Which NIST document is identified as a core guide for mobile device forensics?
+• NIST SP 800-61
+• NIST SP 800-53
+√ NIST SP 800-101 Rev. 1
+• NIST SP 800-171
+
+44. [Module 01] Which organization publishes widely used digital evidence best practices?
+• ICANN
+√ SWGDE
+• IEEE 802.11 only
+• IANA
+
+45. [Module 01] Which information should a mobile forensic report include?
+√ Case identifier, device details, tools, methods, findings, and chain of custody
+• Only the owner's first name
+• Only photographs without examination notes
+• Only the phone's purchase price
+
+46. [Module 01] Why is chain-of-custody documentation important?
+• It replaces all technical analysis
+• It grants access to encrypted files
+• It prevents every possible remote signal
+√ It records the handling and transfer of evidence to support reliability
+
+47. [Module 01] Which element belongs in a forensic examination report?
+• An unrelated guess about the suspect
+• The analyst's preferred smartphone brand
+√ The make, model, and serial number of the seized device
+• A list of untested assumptions marked as fact
+
+48. [Module 01] What is the purpose of documenting examination limitations?
+• To prove all recovered files are authentic automatically
+√ To make clear what could and could not be established from the evidence
+• To avoid identifying the acquisition method
+• To remove the need for source verification
