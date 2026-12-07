@@ -1,0 +1,335 @@
+1. [Module 03] Which component is at the foundation of Android's layered architecture?
+• Windows NT kernel
+• APFS container
+√ Linux kernel
+• iOS bootrom
+
+2. [Module 03] Which Android component supports execution of application code?
+• Apple Keybag
+√ Android Runtime (ART)
+• iCloud Drive
+• NTFS journal
+
+3. [Module 03] Where are Android application sandboxes generally located?
+√ Under the /data partition
+• Only on the /boot partition
+• Only on a SIM card
+• Only inside the /recovery image
+
+4. [Module 03] Which Android partition contains the kernel and ramdisk needed to start the device?
+• Vendor
+• Data
+• Recovery
+√ Boot
+
+5. [Module 03] Which Android partition holds core operating-system frameworks and pre-installed system applications?
+• Data
+• Vendor
+√ System
+• Recovery
+
+6. [Module 03] Which Android partition contains hardware-specific drivers and manufacturer components?
+• Data
+√ Vendor
+• System
+• Recovery
+
+7. [Module 03] Which Android partition primarily contains user data and app configurations?
+√ Data
+• Boot
+• Recovery
+• Vendor
+
+8. [Module 03] What is the main purpose of the Android recovery partition?
+• Storing normal user photo albums
+• Managing Chrome browser tabs
+• Holding the user's cellular account password
+√ Maintenance, updates, and device restoration
+
+9. [Module 03] Which file system discussed in the Android module provides journaling and stable metadata structures?
+• APFS
+• FAT12
+√ EXT4
+• HFS+
+
+10. [Module 03] Which file system is optimized for flash storage and uses wear-leveling techniques?
+• APFS
+√ F2FS
+• ISO 9660
+• UDF
+
+11. [Module 03] Why can wear-leveling complicate forensic recovery on flash storage?
+√ It changes physical storage placement and can complicate data carving
+• It forces all files to become plaintext
+• It disables the device's processor
+• It removes file-system metadata from every file
+
+12. [Module 03] Which directory represents an Android app's private sandbox?
+• /sdcard/DCIM/
+• /boot/efi/
+• /private/var/mobile/Library/
+√ /data/data/<package>/
+
+13. [Module 03] Which protection mechanisms help isolate Android app private data?
+• Only the screen lock wallpaper
+• Only the SIM card PIN
+√ Linux permissions and SELinux policies
+• Only the phone's wireless antenna
+
+14. [Module 03] Where is Android user-visible shared storage commonly exposed?
+• /system/bin/
+√ /storage/emulated/0/
+• /proc/irq/
+• /private/var/db/
+
+15. [Module 03] Which location is typically more accessible without root access?
+√ Shared media storage such as /sdcard/
+• Another app's protected /data/data directory
+• Hardware-backed secret keys
+• Kernel-only memory
+
+16. [Module 03] What is FDE in the Android security context?
+• File Directory Enumeration
+• Fast Device Extraction
+• Firmware Debug Environment
+√ Full Disk Encryption
+
+17. [Module 03] What does FBE stand for?
+• Full Backup Export
+• Fast Boot Execution
+√ File-Based Encryption
+• Filesystem Binary Extraction
+
+18. [Module 03] What is the role of the Trusted Execution Environment in Android?
+• Store all public photos in a shared folder
+√ Support secure operations and hardware-backed key handling
+• Provide an external SD-card connector
+• Replace the entire Linux kernel
+
+19. [Module 03] What is the primary purpose of Android Keystore?
+√ Protect cryptographic keys and isolate cryptographic operations
+• Store user-visible camera photos
+• Maintain cellular call-history records
+• Download third-party applications
+
+20. [Module 03] What may be necessary to access some additional protected Android data?
+• Changing the device wallpaper
+• Removing the camera module
+• Deleting application shortcuts
+√ User credentials that unlock encryption-protected content
+
+21. [Module 03] What is rooting on Android?
+• Clearing only the browser history
+• Pairing the device with a Bluetooth speaker
+√ Obtaining elevated privileges to access protected system areas
+• Creating a standard user account
+
+22. [Module 03] Which forensic benefit can authorized rooting provide?
+• Guaranteed recovery of every deleted file
+√ Deeper access to app sandboxes and restricted system artifacts
+• Automatic proof of device ownership
+• Complete elimination of acquisition risk
+
+23. [Module 03] Which risk is associated with rooting a device?
+√ Possible alteration of evidence, weakened security, or instability
+• Guaranteed preservation of every timestamp
+• Removal of all encryption without a key
+• Automatic creation of a legal chain of custody
+
+24. [Module 03] What is a purpose of unlocking an Android bootloader?
+• Downloading ordinary photos from a cloud account
+• Changing only the phone language
+• Displaying mobile-network signal strength
+√ Allowing custom images to be flashed on supported devices
+
+25. [Module 03] Which interface is commonly used for Android bootloader commands over USB?
+• Safari
+• iCloud
+√ Fastboot
+• AirDrop
+
+26. [Module 03] Why must bootloader unlocking be approached cautiously in forensic work?
+• It is guaranteed to preserve all user data
+√ Some manufacturers trigger a data wipe or impose security restrictions
+• It can never affect device state
+• It always grants access to decrypted files
+
+27. [Module 03] Which rooting approach is classified as temporary or non-persistent in the module?
+√ Soft root
+• Hard root
+• Chip-off
+• Cloud acquisition
+
+28. [Module 03] Which is an example of a soft-root method listed in the slides?
+• Installing a permanent custom ROM
+• Flashing a persistent patched boot image
+• Installing a custom recovery permanently
+√ Temporary ADB root
+
+29. [Module 03] Which is described as a persistent root method?
+• Temporary userland exploit
+• In-memory root injection only
+√ Magisk systemless root with a patched boot image
+• Temporary ADB root
+
+30. [Module 03] Which custom recovery environment is named in the Android module?
+• Checkra1n
+√ TWRP
+• Taurine
+• Unc0ver
+
+31. [Module 03] Which interface can facilitate file extraction with root privileges on Android?
+√ ADB
+• APFS
+• Safari
+• Apple Maps
+
+32. [Module 03] What can a custom Android recovery environment help acquire?
+• Only public website bookmarks
+• Only the device retail invoice
+• Only SIM subscription plan details
+√ Partition images or selected low-level data without booting the main OS
+
+33. [Module 03] Why should investigators carefully document root-based acquisitions?
+• Root access guarantees evidence cannot change
+• Rooting requires no authorization
+√ Elevated access can change timestamps or system metadata
+• Forensic tools never alter phone files
+
+34. [Module 03] Which Android mechanism checks boot-component integrity?
+• Safari sandbox
+√ Verified Boot
+• Apple Activation Lock
+• iCloud Keybag
+
+35. [Module 03] What does Android Verified Boot (AVB) use to validate protected partitions?
+√ Cryptographic signatures
+• Only a text-file extension
+• Only a SIM identifier
+• Only a phone number
+
+36. [Module 03] Which system is identified in the module as detecting rooting and system modifications?
+• Photos.sqlite
+• iCloud Drive
+• CallHistory.storedata
+√ SafetyNet
+
+37. [Module 03] Which database is listed for Android SMS and MMS messages?
+• sms.db in iOS Library
+• ChatStorage.sqlite
+√ mmssms.db
+• BrowserState.db
+
+38. [Module 03] Which Android directory contains MMS attachments in the slides?
+• /sdcard/DCIM/
+√ /data/data/com.android.providers.telephony/app_parts/
+• /data/tombstones/
+• /private/var/mobile/Library/SMS/
+
+39. [Module 03] Which database is listed for Android call history?
+√ calllog.db
+• Photos.sqlite
+• History.mapsdata
+• CallHistory.storedata
+
+40. [Module 03] Which database is listed for Android contacts?
+• sms.db
+• BrowserState.db
+• backup_transport.db
+√ contacts2.db
+
+41. [Module 03] Where do Android camera photos commonly appear in shared storage?
+• /data/system/users/0/
+• /vendor/bin/
+√ /sdcard/DCIM/
+• /data/anr/
+
+42. [Module 03] Which database is identified as WhatsApp's message store in the Android module?
+• Photos.sqlite
+√ msgstore.db
+• CallHistory.storedata
+• Accounts3.sqlite
+
+43. [Module 03] Which WhatsApp database listed in the slides is associated with cryptographic messaging data?
+√ axolotl.db
+• contacts2.db
+• History.db
+• external.db
+
+44. [Module 03] Which WhatsApp database is associated with contacts or metadata?
+• mmssms.db
+• Photos.sqlite
+• BrowserState.db
+√ wa.db
+
+45. [Module 03] Where are Android Chrome history records listed as stored?
+• /private/var/mobile/Library/Safari/History.db
+• /data/system/backup/
+√ /data/data/com.android.chrome/app_chrome/Default/History
+• /sdcard/Music/
+
+46. [Module 03] Which Android directory contains ANR (Application Not Responding) reports?
+• /sdcard/DCIM/
+√ /data/anr/
+• /system/framework/
+• /private/var/log/
+
+47. [Module 03] Which Android directory stores native crash dumps called tombstones?
+√ /data/tombstones/
+• /sdcard/Movies/
+• /storage/emulated/0/Music/
+• /data/misc/gps/
+
+48. [Module 03] Which Android directory is listed for DropBox system crash and event reports?
+• /sdcard/Pictures/
+• /system/bin/
+• /data/data/com.android.chrome/
+√ /data/system/dropbox/
+
+49. [Module 03] Which Android location can contain cached known Wi-Fi network configuration data?
+• /private/var/preferences/SystemConfiguration/com.apple.wifi.plist
+• /data/tombstones/
+√ /data/misc/wifi/WifiConfigStore.xml
+• /sdcard/DCIM/
+
+50. [Module 03] Which location is associated with Android GPS configuration and assistance data?
+• /data/anr/
+√ /data/misc/gps/
+• /sdcard/Music/
+• /vendor/lib/
+
+51. [Module 03] Which Google Play Services database is named for Android location history?
+√ lh.db
+• ChatStorage.sqlite
+• CallHistory.storedata
+• BrowserState.db
+
+52. [Module 03] Which Android path is associated with activity-recognition or movement-pattern artifacts?
+• /sdcard/DCIM/
+• /boot/
+• /system/framework/
+√ /data/data/com.google.android.gms/files/ar/
+
+53. [Module 03] Which Android location is listed for Google Maps local caches?
+• /sdcard/Music/
+• /data/tombstones/
+√ /data/data/com.google.android.apps.maps/databases/
+• /system/bin/
+
+54. [Module 03] Which location is listed for Android Google account information?
+• /private/var/mobile/Library/Accounts/Accounts3.sqlite
+√ /data/system/users/0/accounts.db
+• /sdcard/Movies/
+• /data/anr/
+
+55. [Module 03] Which Android database in the module is associated with Google Play Services authentication tokens?
+√ auth.db
+• Photos.sqlite
+• BrowserState.db
+• CallHistory.storedata
+
+56. [Module 03] Which directory contains Android Auto Backup or key-value backup metadata according to the slides?
+• /sdcard/DCIM/
+• /data/tombstones/
+• /system/bin/
+√ /data/system/backup/
