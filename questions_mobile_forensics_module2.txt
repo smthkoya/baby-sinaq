@@ -1,0 +1,311 @@
+1. [Module 02] Which file system is the foundation of the iOS storage architecture described in the lecture?
+• F2FS
+√ APFS
+• FAT16
+• EXT4
+
+2. [Module 02] What is a major feature of APFS relevant to forensics?
+√ It supports snapshots and encryption-aware storage
+• It does not support multiple volumes
+• It stores all files without metadata
+• It prevents all data from being encrypted
+
+3. [Module 02] What do APFS containers allow?
+• Only a single unencrypted file per device
+• All apps to bypass sandboxing
+• Only external SD cards to store data
+√ Multiple volumes to share storage space dynamically
+
+4. [Module 02] Which APFS volume primarily stores user-specific content and app data?
+• Preboot
+• Recovery
+√ Data
+• System
+
+5. [Module 02] Which APFS volume is sealed to protect read-only system integrity?
+• Data
+√ System
+• Recovery
+• Temporary
+
+6. [Module 02] Which volumes support boot and device recovery functions?
+√ Preboot and Recovery
+• Documents and tmp
+• Library and Cache
+• DCIM and Downloads
+
+7. [Module 02] Where is user data, app databases, logs, and caches primarily located in the lecture's iOS layout?
+• /System/Library/
+• /boot/grub/
+• /etc/apt/
+√ /private/var/
+
+8. [Module 02] Which directory stores iOS system frameworks and resources?
+• /var/mobile/Media/DCIM/
+• /private/var/mobile/Library/SMS/
+√ /System/Library/
+• /data/data/
+
+9. [Module 02] Which directory contains core user artifacts such as messages and address-book information?
+• /System/Library/
+√ /var/mobile/Library/
+• /dev/block/
+• /vendor/bin/
+
+10. [Module 02] What is a forensic role of /private/var/db/ on iOS?
+√ Holding system databases and state information
+• Storing the Android kernel only
+• Containing only screenshots
+• Providing the phone's SIM serial label
+
+11. [Module 02] What is the purpose of an iOS application sandbox?
+• Give every app unrestricted access to every other app
+• Store only the phone's operating system
+• Disable all encryption on user files
+√ Isolate each app's documents, preferences, caches, and databases
+
+12. [Module 02] Which subdirectories are commonly found inside an iOS app data container?
+• System, Vendor, and Boot
+• Proc, Sys, and Dev
+√ Documents, Library, and tmp
+• BIOS, EFI, and GRUB
+
+13. [Module 02] What is the role of shared app containers on iOS?
+• Allow arbitrary apps to bypass all permissions
+√ Allow controlled sharing of data between permitted apps in a group
+• Store the bootrom firmware
+• Replace the need for application sandboxes
+
+14. [Module 02] What binds iOS hardware-backed encryption to a particular device?
+√ The device's UID
+• The SIM card's printed logo
+• The Wi-Fi network name
+• The device wallpaper
+
+15. [Module 02] What do iOS keybags manage?
+• Only cellular operator settings
+• Only user contact names
+• Application store reviews
+√ Cryptographic class keys for different data protection classes
+
+16. [Module 02] What primarily determines when protected iOS files can be decrypted?
+• Phone's screen brightness
+• Cellular signal strength
+√ Data Protection class and device lock state
+• Number of installed apps
+
+17. [Module 02] What strengthens iOS file encryption beyond hardware-backed keys?
+• Disabling the passcode
+√ Passcode-derived keys
+• Removing the SIM card
+• Changing the wallpaper
+
+18. [Module 02] What is the main effect of jailbreaking an iOS device?
+√ It removes certain system restrictions to permit deeper access
+• It automatically turns iOS into Android
+• It guarantees all data remains unchanged
+• It always erases every application
+
+19. [Module 02] Which jailbreak type operates at the application/user level with limited access?
+• Bootrom jailbreak
+• Kernel jailbreak
+• Chip-off procedure
+√ Userland jailbreak
+
+20. [Module 02] Which jailbreak type exploits a vulnerability in the iOS kernel?
+• Userland jailbreak
+• Cloud backup
+√ Kernel jailbreak
+• SIM unlock
+
+21. [Module 02] Which jailbreak category targets flaws in bootrom hardware-level code?
+• Web browser history export
+√ Bootrom jailbreak
+• Userland backup
+• Wi-Fi pairing
+
+22. [Module 02] What distinguishes a tethered jailbreak execution model?
+√ A computer is required each time the device boots in the jailbroken state
+• The device always boots jailbroken without help
+• An app on the phone alone reactivates it
+• It never involves a reboot
+
+23. [Module 02] What defines an untethered jailbreak?
+• It must be re-enabled using a computer each time
+• It can never survive a single reboot
+• It requires a data cable for every application launch
+√ The jailbreak remains active after reboot without user intervention
+
+24. [Module 02] How is a semi-tethered jailbreak reactivated after a reboot?
+• By only changing the wallpaper
+• By waiting for a cellular update
+√ By reconnecting to a computer
+• By inserting an SD card
+
+25. [Module 02] How is a semi-untethered jailbreak typically reactivated?
+• Only by removing the memory chip
+√ Using an application on the device
+• By replacing the device's SIM
+• By applying a network firewall rule
+
+26. [Module 02] Which of the following is a key forensic risk of jailbreaking?
+√ It can alter timestamps, logs, and the system state
+• It guarantees a perfectly read-only acquisition
+• It prevents evidence from being documented
+• It removes any need for legal authorization
+
+27. [Module 02] Why must examiners record the jailbreak method used?
+• To increase the phone's resale value
+• To avoid examining recovered data
+• To replace hashing and validation
+√ To document possible evidence changes and support reproducibility
+
+28. [Module 02] Which exploit underlies the Checkra1n tool as described in the lecture?
+• EternalBlue SMB exploit
+• Log4Shell vulnerability
+√ checkm8 bootrom exploit
+• Heartbleed TLS flaw
+
+29. [Module 02] Which tool is described as a modern fork for selected iOS forensic and research workflows?
+• Fastboot
+√ Palera1n
+• Magisk
+• ADB
+
+30. [Module 02] Which jailbreak utility is described as kernel-level and supporting multiple iOS releases?
+√ Unc0ver
+• NetFlow
+• Wireshark
+• Autopsy
+
+31. [Module 02] Which tool is included among the iOS jailbreak utilities in the slides?
+• TWRP
+• F2FS
+• SafetyNet
+√ Taurine
+
+32. [Module 02] What is recommended before starting acquisition after a jailbreak?
+• Immediately delete diagnostic logs
+• Disable evidence documentation
+√ Stabilize the device and verify that the jailbreak environment works
+• Skip checking the device state
+
+33. [Module 02] How should data acquired after a jailbreak be validated?
+• Only by trusting the tool's logo
+√ By hashing and cross-checking extracted data
+• By removing all source timestamps
+• Only by restarting the phone repeatedly
+
+34. [Module 02] Which path contains the iOS SMS and iMessage database?
+√ /private/var/mobile/Library/SMS/sms.db
+• /data/data/com.android.providers.telephony/databases/mmssms.db
+• /var/mobile/Media/DCIM/
+• /private/var/mobile/Library/Safari/History.db
+
+35. [Module 02] Where does the lecture locate SMS attachments on iOS?
+• /private/var/mobile/Library/Maps/
+• /System/Library/Extensions/
+• /data/system/backup/
+√ /private/var/mobile/Library/SMS/Attachments/
+
+36. [Module 02] Which file is associated with iOS call history?
+• contacts2.db
+• msgstore.db
+√ CallHistory.storedata
+• backup_transport.db
+
+37. [Module 02] Which database is associated with the iOS Address Book?
+• mmssms.db
+√ AddressBook.sqlitedb
+• external.db
+• wa.db
+
+38. [Module 02] Which database stores iOS photo library information?
+√ Photos.sqlite
+• History.db
+• CallHistory.storedata
+• accounts.db
+
+39. [Module 02] Where are iOS camera images commonly stored?
+• /private/var/mobile/Library/SMS/
+• /System/Library/CoreServices/
+• /data/anr/
+√ /var/mobile/Media/DCIM/
+
+40. [Module 02] Which file is a WhatsApp message database example on iOS?
+• msgstore.db
+• contacts2.db
+√ ChatStorage.sqlite
+• mmssms.db
+
+41. [Module 02] Which iOS file stores Safari browsing history according to the lecture?
+• /private/var/mobile/Library/SMS/sms.db
+√ /private/var/mobile/Library/Safari/History.db
+• /data/data/com.android.chrome/app_chrome/Default/History
+• /var/mobile/Media/PhotoData/Photos.sqlite
+
+42. [Module 02] Which Safari database may contain tabs and browser state?
+√ BrowserState.db
+• calllog.db
+• wa.db
+• axolotl.db
+
+43. [Module 02] Which iOS directory contains general system logs?
+• /data/tombstones/
+• /sys/fs/pstore/
+• /sdcard/Music/
+√ /private/var/log/
+
+44. [Module 02] Where can iOS device analytics and usage logs be found?
+• /System/Library/Fonts/
+• /data/misc/gps/
+√ /private/var/mobile/Library/Logs/Analytics/
+• /vendor/bin/
+
+45. [Module 02] Which iOS location is associated with cached movement patterns and visit history?
+• /System/Library/Audio/
+√ /private/var/mobile/Library/Caches/com.apple.routined/
+• /private/var/mobile/Library/SMS/
+• /data/data/com.whatsapp/
+
+46. [Module 02] Which file is associated with remembered Wi-Fi networks on iOS?
+√ com.apple.wifi.plist
+• wpa_supplicant.conf
+• WifiConfigStore.xml
+• mmssms.db
+
+47. [Module 02] Which file may contain iOS Apple Maps searches and routes?
+• msgstore.db
+• external.db
+• droidguard.db
+√ History.mapsdata
+
+48. [Module 02] Which iOS file can contain paired Bluetooth device metadata?
+• com.apple.mobilebackup.plist
+• CallHistory.storedata
+√ com.apple.bluetooth.plist
+• Photos.sqlite
+
+49. [Module 02] Which iOS file is associated with iCloud backup status and metadata?
+• com.apple.wifi.plist
+√ com.apple.mobilebackup.plist
+• net.whatsapp.WhatsApp.plist
+• BrowserState.db
+
+50. [Module 02] Which iOS SQLite database is listed for Apple ID and iCloud account metadata?
+√ Accounts3.sqlite
+• contacts2.db
+• mmssms.db
+• wa.db
+
+51. [Module 02] Which iOS file is listed for CloudKit service preferences or tokens?
+• com.apple.bluetooth.plist
+• com.apple.wifi.plist
+• History.mapsdata
+√ com.apple.cloudkit.plist
+
+52. [Module 02] Where may iCloud Drive cached files be found on iOS?
+• /System/Library/
+• /data/vendor/radio/
+√ /private/var/mobile/Library/Mobile Documents/
+• /private/var/mobile/Library/SMS/
